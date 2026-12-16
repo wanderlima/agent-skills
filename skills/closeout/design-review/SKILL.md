@@ -5,7 +5,7 @@ description: >-
   the project design guide — tokens, accessibility, light and dark appearance,
   loading, empty, and error states. Use when designing, implementing, or
   reviewing any user-visible or interactive change in web or mobile surfaces.
-version: 1.0.0
+version: 1.1.0
 tags:
   - closeout
   - design
@@ -42,6 +42,8 @@ Runs the review in `docs/design/design-review.md`, which is the source of truth 
 - A status: **OK**, **Needs changes**, **Not verified**, or **Not applicable**
 
 ## Steps
+
+0. **Rule page present.** If `docs/design/design-review.md` is missing, run `scaffold-design-guidelines` in the target repo, or tell the user to run it before this review. Do not report Design **OK** or cite sections that do not exist.
 
 1. Read the pages listed in [read before building](docs/design/design-review.md#read-before-building) before changing code.
 2. Verify each requirement in [verify each applicable requirement](docs/design/design-review.md#verify-each-applicable-requirement), with evidence from code, tests, or a device or browser check.

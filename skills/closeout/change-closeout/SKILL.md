@@ -7,7 +7,7 @@ description: >-
   states native build impact, and writes the final status report. Use when closing
   a task, before opening or updating a PR, or when the user asks for closeout,
   final checks, or a status report.
-version: 1.0.0
+version: 1.1.0
 tags:
   - closeout
   - review
@@ -47,6 +47,13 @@ Runs the closeout described in `docs/getting-started/change-closeout.md` in the 
 - The result of the repo’s full verify command (or note that a fast verify passed on the last push)
 
 ## Steps
+
+0. **Required documentation.** Before other steps, confirm rule pages exist in the target repo:
+
+   - Always: `docs/getting-started/change-closeout.md`
+   - Per check: `docs/getting-started/data-impact.md`, `docs/design/design-review.md`, `docs/backend/api-security-review.md`, `docs/getting-started/test-impact.md` (and `docs/getting-started/maestro-flows.md` when Maestro applies)
+
+   If a required path is missing, run `scaffold-project-docs` (and `scaffold-design-guidelines` when design checks may apply). If you cannot scaffold in this session, stop and tell the user which skill to run first. Report **Needs changes** for Docs with the missing paths — never proceed as if pages exist.
 
 1. **Map the change.** List touched workspaces and classify: mobile UI or copy, stored data, API route, native layer, docs only.
 2. **Mechanical checks.** Run the repo’s fast verify before every push and full verify before the PR is merge-ready (see [what local verify covers](docs/getting-started/change-closeout.md#what-local-verify-covers)). Format changed files per project convention (for example Prettier). Paste verify output in the PR description; do not list each mechanical check as a closeout row.

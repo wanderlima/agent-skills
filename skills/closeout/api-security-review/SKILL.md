@@ -6,7 +6,7 @@ description: >-
   limits, safe errors and logs, parameterized queries, secrets, and outbound
   hosts. Use when adding or changing routes, auth, billing, OAuth, admin APIs,
   middleware, config, or schema.
-version: 1.0.0
+version: 1.1.0
 tags:
   - closeout
   - security
@@ -42,6 +42,8 @@ Runs the review in `docs/backend/api-security-review.md`. That page and `docs/ba
 - A status: **OK**, **Needs changes**, **Not verified**, or **Not applicable**
 
 ## Steps
+
+0. **Rule pages present.** If `docs/backend/api-security.md` or `docs/backend/api-security-review.md` is missing, run `scaffold-project-docs`, or tell the user to run it first.
 
 1. Read `docs/backend/api-security.md` before editing.
 2. Check each control in [check each control on every touched route](docs/backend/api-security-review.md#check-each-control-on-every-touched-route) on every touched route.
