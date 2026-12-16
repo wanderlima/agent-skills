@@ -1,12 +1,12 @@
 ---
 name: design-review
 description: >-
-  Reviews a change that affects UI, copy, layout, states, or interaction against
-  the project design guide — tokens, accessibility, light and dark appearance,
-  loading, empty, and error states. Use when designing, implementing, or
-  reviewing any user-visible or interactive change in web or mobile surfaces.
-version: 1.1.0
+  Standalone closeout check: executes docs/design/design-review.md for UI, copy,
+  layout, states, and interaction. Use on user-visible changes or when
+  change-closeout invokes the design row. Does not orchestrate full closeout.
+version: 1.2.0
 tags:
+  - closeout-check
   - closeout
   - design
   - accessibility
@@ -18,57 +18,65 @@ tools:
 
 ## Overview
 
-Runs the review in `docs/design/design-review.md`, which is the source of truth for what to read, what to verify, and how to close the item. Do not copy the requirement list here.
+**Checklist executor only.** Runs `docs/design/design-review.md` in the target repository. Guideline content lives under `docs/design/`; do not copy requirement lists here.
 
-## When to Use
+Full workflow: **`change-closeout`**. Stub or missing design docs: orchestrator bootstraps (`scaffold-design-guidelines`); this skill returns **Needs changes** if `design-review.md` is missing.
 
-### Use when
+## Contract
 
-- A new feature, update, or fix changes UI, copy, layout, states, or interaction
+### Inputs
+
+- Task diff and touched screens/components
+- `docs/design/index.md` and relevant guideline pages
+
+### Outputs
+
+| Field | Content |
+| ----- | ------- |
+| `status` | **OK**, **Needs changes**, **Not verified**, or **Not applicable** |
+| `evidence[]` | Pages consulted, checks performed, device/browser notes |
+| `blockers[]` | Missing tokens, a11y gaps, state coverage gaps |
+
+## When to use
+
+### Standalone
+
+- Mid-task UI/copy review before merge
+- User asks for design review only
+
+### From `change-closeout`
+
+- Orchestrator detects UI impact → invokes this skill → Design row from Contract output
 
 ### Do not use when
 
-- The change has no visible or interactive effect
+- No visible or interactive effect (**Not applicable**)
 
-## Inputs
+## Rule document
 
-- The diff and the screens or components it touches
-- The design guide at `docs/design/index.md` and the feature page under `docs/product/features/` when present
+Single source: **`docs/design/design-review.md`**
 
-## Outputs
-
-- The design pages consulted
-- What was verified, with evidence
-- A status: **OK**, **Needs changes**, **Not verified**, or **Not applicable**
+If missing: **Needs changes**, `blockers`: run **`change-closeout`** step 0 or `scaffold-design-guidelines`. Generic stubs only → suggest `extract-design-guidelines` / `sync-design-guidelines-from-figma` in evidence; do not report Design **OK** without project-specific guidance when required by the rule page.
 
 ## Steps
 
-0. **Rule page present.** If `docs/design/design-review.md` is missing, run `scaffold-design-guidelines` in the target repo, or tell the user to run it before this review. If pages exist but lack project-specific tokens (generic stubs only), run `extract-design-guidelines` or tell the user to run it before claiming guidelines are satisfied. Do not report Design **OK** or cite sections that do not exist.
-
-1. Read the pages listed in [read before building](docs/design/design-review.md#read-before-building) before changing code.
-2. Verify each requirement in [verify each applicable requirement](docs/design/design-review.md#verify-each-applicable-requirement), with evidence from code, tests, or a device or browser check.
-3. Close the item as described in [close the item](docs/design/design-review.md#close-the-item).
+1. Confirm `docs/design/design-review.md` exists; if not, return Contract with **Needs changes**.
+2. Read [read before building](docs/design/design-review.md#read-before-building) pages.
+3. Verify [verify each applicable requirement](docs/design/design-review.md#verify-each-applicable-requirement) with evidence.
+4. Return Contract fields per [close the item](docs/design/design-review.md#close-the-item).
 
 ## Rationalization Traps
 
-| Rationalization                         | Reality                                                 |
-| --------------------------------------- | ------------------------------------------------------- |
-| Dark mode works because light mode does | Tokens and contrast must be checked in both             |
-| The empty state is obvious              | Loading, empty, and error states are each a requirement |
-| A one-off component is faster           | Prefer shared components from the design system         |
-| Copy locale can wait                    | Follow the project’s documented locale for user copy    |
-
-## Red Flags
-
-- Hardcoded colors or spacing outside design tokens
-- A control with no accessible name
-- A changed screen with no state coverage
-- The design pages consulted are not cited
+| Rationalization | Reality |
+| --------------- | ------- |
+| Light mode enough | Check tokens in every shipped appearance mode |
+| Empty state obvious | Loading, empty, error are separate requirements |
 
 ## Verification
 
-- [ ] Relevant design pages read and cited
-- [ ] Light and dark appearance checked when the product supports both
-- [ ] Loading, empty, and error states checked
-- [ ] Accessible names and contrast checked
-- [ ] Status reported with evidence
+- [ ] Rule page path used
+- [ ] Contract complete
+
+## Related
+
+- **`change-closeout`** — full closeout orchestrator

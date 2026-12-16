@@ -117,17 +117,29 @@ npx skills add wanderlima/agent-skills --skill create-project-documentation
 | 4 (when Figma is source of truth) | [sync-design-guidelines-from-figma](skills/design/sync-design-guidelines-from-figma/) | `npx skills add wanderlima/agent-skills --skill sync-design-guidelines-from-figma` |
 | 5 | Closeout skills below | e.g. `--skill change-closeout` |
 
-Order: **create-project-documentation** → **scaffold-design-guidelines** (if `docs/design/` is missing) → **extract-design-guidelines** (code) and/or **sync-design-guidelines-from-figma** (Figma URLs + optional MCP sync) → feature work → **change-closeout**. Figma links must live in `docs/design/`, not only in chat. Closeout skills step 0 checks for missing paths and points here instead of failing silently.
+Order: **create-project-documentation** → **scaffold-design-guidelines** (if `docs/design/` is missing) → **extract-design-guidelines** (code) and/or **sync-design-guidelines-from-figma** (Figma URLs + optional MCP sync) → feature work → **change-closeout**. Figma links must live in `docs/design/`, not only in chat. Orchestrator step 0 bootstraps missing `docs/` paths; check skills return **Needs changes** when a rule page is absent.
 
 The former `scaffold-project-docs` skill was renamed to **create-project-documentation**; use the command above (no separate scaffold skill).
 
 ### Change closeout
 
-Skills for the review half of [change closeout](https://github.com/wanderlima/agent-skills/blob/main/skills/closeout/change-closeout/SKILL.md): checks that local `verify` cannot judge. Each skill points at **your repo’s** `docs/` pages (for example `docs/getting-started/change-closeout.md`, `apps/api`). Run the bootstrap skills first when those pages do not exist yet.
+**`change-closeout`** is the **orchestrator**: confirms `docs/` rule paths (only skill that triggers bootstrap), runs mechanical verify, **invokes** check skills and collects their status/evidence, owns docs/changelog and native build rows, and prints the final report. It does not duplicate child checklists.
+
+**Closeout-check** skills are **independent** — use mid-task for one domain, or let the orchestrator invoke them:
+
+| Skill | Rule doc in your repo |
+| ----- | --------------------- |
+| `data-impact-check` | `docs/getting-started/data-impact.md` |
+| `design-review` | `docs/design/design-review.md` |
+| `api-security-review` | `docs/backend/api-security-review.md` |
+| `test-impact-check` | `docs/getting-started/test-impact.md` (web/API/packages) |
+| `test-impact-maestro` | `docs/getting-started/test-impact.md` + `maestro-flows.md` |
+
+Run bootstrap skills when pages do not exist yet; step 0 lives on the orchestrator only.
 
 | Skill | Description | Install |
 |-------|-------------|---------|
-| [change-closeout](skills/closeout/change-closeout/) | Orchestrates closeout: verify, specialized checks, docs, native build notice, and status report | `npx skills add wanderlima/agent-skills --skill change-closeout` |
+| [change-closeout](skills/closeout/change-closeout/) | Closeout orchestrator (1.3.0): invokes check skills; docs, native build, final report | `npx skills add wanderlima/agent-skills --skill change-closeout` |
 | [data-impact-check](skills/closeout/data-impact-check/) | Maps consumers of stored data and migration impact | `npx skills add wanderlima/agent-skills --skill data-impact-check` |
 | [design-review](skills/closeout/design-review/) | Reviews UI, copy, layout, states, and interaction against the design guide | `npx skills add wanderlima/agent-skills --skill design-review` |
 | [api-security-review](skills/closeout/api-security-review/) | Reviews API changes against security controls and docs | `npx skills add wanderlima/agent-skills --skill api-security-review` |

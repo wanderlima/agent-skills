@@ -1,16 +1,16 @@
 ---
 name: change-closeout
 description: >-
-  Runs the project change closeout before finishing any task that edits code,
-  config, or documented behavior. Confirms local verify covers mechanical checks,
-  runs data, test, design, and API security checks when applicable, updates docs,
-  states native build impact, and writes the final status report. Use when closing
-  a task, before opening or updating a PR, or when the user asks for closeout,
-  final checks, or a status report.
-version: 1.2.0
+  Closeout orchestrator: confirms doc paths, maps the change, runs mechanical
+  verify, invokes independent check skills when applicable, handles docs/changelog
+  and native build notice, and assembles the final report. Does not execute child
+  checklists inline — delegates to data-impact-check, design-review,
+  api-security-review, test-impact-check, and test-impact-maestro. Use for full
+  closeout; use check skills alone mid-task when only one domain applies.
+version: 1.3.0
 tags:
   - closeout
-  - review
+  - orchestrator
   - pr
 tools:
   - git
@@ -20,7 +20,17 @@ tools:
 
 ## Overview
 
-Runs the closeout described in `docs/getting-started/change-closeout.md` in the target repository. That page is the source of truth for rules, report format, documentation targets, and the native build notice; this skill only orders the steps and holds the traps. Do not copy rule text here. Change the page in the repo instead.
+**Orchestrator only.** Runs the workflow in `docs/getting-started/change-closeout.md` in the target repository. That page owns report format, documentation impact, and native build rules.
+
+This skill:
+
+- Verifies required `docs/` paths exist (step 0 — **only skill that bootstraps** via `create-project-documentation` / `scaffold-design-guidelines`)
+- Maps the change and runs mechanical verify
+- **Invokes** check skills and collects their structured outputs
+- Owns docs/changelog and native build rows
+- Publishes the final report table
+
+It does **not** re-embed child checklists. Load and run the named check skill (or its contract) for each applicable row.
 
 ## When to Use
 
@@ -28,62 +38,96 @@ Runs the closeout described in `docs/getting-started/change-closeout.md` in the 
 
 - A task edited code, config, or documented behavior and is about to be reported as done
 - A PR is about to be created or updated
-- The user asks for the closeout, final checks, or a status report
+- The user asks for the full closeout, final checks, or a status report
 
 ### Do not use when
 
 - The task only answered a question or analyzed code with no edits
-- Only `.git/COMMIT_EDITMSG` is needed (use `prepare-git-commit`)
+- Only one domain applies and the user wants that check only (use the matching **closeout-check** skill)
+- Only `.git/COMMIT_EDITMSG` is needed (`prepare-git-commit`)
 
 ## Inputs
 
-- The diff of the task (`git diff`, `git status`)
-- Touched workspaces (for example `apps/mobile`, `apps/api`, `apps/admin`, `packages/*`, `docs/`)
+- Task diff (`git diff`, `git status`)
+- Touched workspaces (for example `apps/mobile`, `apps/api`, `packages/*`, `docs/`)
 
 ## Outputs
 
-- A status line per review check: design, data, tests, docs, security, native build
-- For each outstanding check, what is needed to clear it
-- The result of the repo’s full verify command (or note that a fast verify passed on the last push)
+- Final report table: Design, Data, Tests, Security, Docs, Native build (per repo format)
+- Verify output citation (PR description, not duplicated per row)
+- Aggregated evidence and blockers from invoked check skills
+
+## Invocation
+
+When a row applies, **run or load the check skill** and collect its [Contract](#check-skill-contract-reference) output. Do not duplicate the child checklist in this thread.
+
+| Condition | Skill | Expected output fields |
+| --------- | ----- | ---------------------- |
+| Reads or writes stored data | `data-impact-check` | `status`, `evidence[]`, `blockers[]`, consumer summary |
+| UI, copy, layout, states, interaction | `design-review` | `status`, `evidence[]`, `blockers[]`, pages consulted |
+| API trust boundary changed | `api-security-review` | `status`, `evidence[]`, `blockers[]`, controls touched |
+| Web, API, or package test impact | `test-impact-check` | `status`, `evidence[]`, `blockers[]`, commands run |
+| Mobile user-visible behavior | `test-impact-maestro` | `status`, `evidence[]`, `blockers[]`, flows selected |
+
+When both web/API and mobile UI change, invoke **both** test skills and merge into one Tests row (or split per repo table convention).
 
 ## Steps
 
-0. **Required documentation.** Before other steps, confirm rule pages exist in the target repo:
+0. **Required documentation (orchestrator only).** Confirm rule pages exist:
 
    - Always: `docs/getting-started/change-closeout.md`
    - Per check: `docs/getting-started/data-impact.md`, `docs/design/design-review.md`, `docs/backend/api-security-review.md`, `docs/getting-started/test-impact.md` (and `docs/getting-started/maestro-flows.md` when Maestro applies)
 
-   If a required path is missing, run `create-project-documentation` (and `scaffold-design-guidelines` when design checks may apply). If you cannot scaffold in this session, stop and tell the user which skill to run first. Report **Needs changes** for Docs with the missing paths — never proceed as if pages exist.
+   If a path is missing, run `create-project-documentation` and `scaffold-design-guidelines` when design checks may apply, or stop and tell the user which bootstrap skill to run. Report **Needs changes** on Docs with missing paths — never pretend pages exist.
 
-1. **Map the change.** List touched workspaces and classify: mobile UI or copy, stored data, API route, native layer, docs only.
-2. **Mechanical checks.** Run the repo’s fast verify before every push and full verify before the PR is merge-ready (see [what local verify covers](docs/getting-started/change-closeout.md#what-local-verify-covers)). Format changed files per project convention (for example Prettier). Paste verify output in the PR description; do not list each mechanical check as a closeout row.
-3. **Specialized checks that apply.** Stored data: `data-impact-check`. **Tests:** mobile user-visible behavior → `test-impact-maestro`; web, API, admin, or shared `packages/*` test impact → `test-impact-check` (run both when a change spans surfaces). UI, copy, layout, states, or interaction: `design-review`. Changes under the repo’s API package (for example `apps/api`): `api-security-review`.
-4. **Docs.** Follow [documentation impact](docs/getting-started/change-closeout.md#documentation-impact): changelog fragment, feature area pages, flow catalogs, and index updates only when a page is added.
-5. **Native build.** Follow the [native build notice](docs/getting-started/change-closeout.md#native-build-notice) when the repo ships a native mobile app. State **Native build required** or **No native build needed**.
-6. **Sync and report.** Merge the default branch before marking the PR ready ([merge conflicts](docs/getting-started/merge-conflicts.md), [pull request workflow](docs/getting-started/pull-request-workflow.md)), then report with the [report format](docs/getting-started/change-closeout.md#report-format).
+1. **Map the change.** List touched workspaces; mark which invocation rows may apply (data, design, security, tests mobile, tests web/API).
+
+2. **Mechanical verify.** Run `<VERIFY_FAST>` before push and `<VERIFY_FULL>` before merge-ready per [what local verify covers](docs/getting-started/change-closeout.md#what-local-verify-covers). Format changed files. Cite verify output once in the PR description — not as separate closeout rows.
+
+3. **Invoke check skills.** For each applicable [Invocation](#invocation) row, execute the named skill against the current diff. Collect `status`, `evidence`, and `blockers`. If a check skill returns **Needs changes** because its rule page is missing, treat that as a docs gap from step 0 — bootstrap, then re-invoke.
+
+4. **Docs (orchestrator-owned).** Follow [documentation impact](docs/getting-started/change-closeout.md#documentation-impact): changelog fragment, feature pages, catalogs, index updates when pages are added. Set the Docs row from this work.
+
+5. **Native build (orchestrator-owned).** Follow [native build notice](docs/getting-started/change-closeout.md#native-build-notice). State **Native build required** or **No native build needed** on mobile repos.
+
+6. **Final report.** Sync with default branch before ready ([merge conflicts](docs/getting-started/merge-conflicts.md), [pull request workflow](docs/getting-started/pull-request-workflow.md)). Assemble the [report format](docs/getting-started/change-closeout.md#report-format) table from child outputs plus Docs and Native build rows. Every non-**OK** status must state what clears it.
+
+## Check skill contract reference
+
+Check skills return:
+
+| Field | Meaning |
+| ----- | ------- |
+| `status` | **OK**, **Needs changes**, **Not verified**, or **Not applicable** |
+| `evidence[]` | Short bullets with proof (paths, commands, doc sections) |
+| `blockers[]` | What must happen to reach **OK** |
+
+Optional skill-specific fields (consumer table, flows list, etc.) feed into `evidence`.
 
 ## Rationalization Traps
 
-| Rationalization                             | Reality                                                                  |
-| ------------------------------------------- | ------------------------------------------------------------------------ |
-| CI will catch it, skip verify               | Local verify is the gate; failing verify blocks merge by policy          |
-| Docs can follow later                       | Closeout requires existing pages updated in the same change              |
-| Edit the main changelog summary in place    | Add a new dated fragment per project rules                               |
-| The E2E flow cannot run here                | Report **Not verified** with the scoped command; do not skip silently    |
-| No native code changed, so no native notice | Dependency or config changes can still require a new native build        |
+| Rationalization | Reality |
+| --------------- | ------- |
+| Re-run child checklist in orchestrator | Invoke the check skill; collect contract output |
+| Skip check skill when “obvious N/A” | Still invoke or record **Not applicable** with one-line evidence |
+| CI replaces verify | Local verify is the gate |
+| Docs later | Docs row is orchestrator-owned in the same change |
 
 ## Red Flags
 
-- A status line is missing, or says OK without evidence
-- Frozen changelog or index files were edited without need
-- A full test suite was run when a scoped command was required
-- The native build line is implicit on mobile repos
-- The branch was not synced with the default branch before the PR was marked ready
+- Final table shows **OK** without invoking applicable check skills
+- Child checklist copied into orchestrator steps
+- Missing rule pages ignored after step 0
+- Native build line omitted on mobile repos
 
 ## Verification
 
-- [ ] Fast verify on last push and full verify before merge-ready (or each failure explained)
-- [ ] Each applicable specialized check ran and was reported
-- [ ] Docs updated on pages that describe the behavior, plus changelog fragment when required
-- [ ] Native build line present when the repo has a mobile app (required or **No native build needed**)
-- [ ] Every non-OK status states what clears it
+- [ ] Step 0 satisfied or Docs row explains gaps
+- [ ] Verify cited once; fast/full policy met
+- [ ] Each applicable invocation row has collected contract output
+- [ ] Docs and Native build rows set by orchestrator
+- [ ] Final table complete with clear blockers
+
+## Related skills
+
+Independent **closeout-check** skills: `data-impact-check`, `design-review`, `api-security-review`, `test-impact-check`, `test-impact-maestro`. Callable mid-task without full closeout.

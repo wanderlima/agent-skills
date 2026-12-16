@@ -1,12 +1,12 @@
 ---
 name: test-impact-maestro
 description: >-
-  Selects, updates, creates, and runs only the Maestro flows affected by a mobile
-  change. Use when a task adds, changes, or fixes mobile user-visible behavior,
-  copy, navigation, selectors, or accessibility names. For web, API, and package
-  tests use test-impact-check instead.
-version: 1.1.0
+  Standalone closeout check: scoped Maestro flows per docs/getting-started/
+  test-impact.md and maestro-flows.md. Use for mobile UI changes or when
+  change-closeout invokes Tests for mobile. Web/API tests: test-impact-check.
+version: 1.2.0
 tags:
+  - closeout-check
   - closeout
   - testing
   - maestro
@@ -19,59 +19,67 @@ tools:
 
 ## Overview
 
-Runs the rules in `docs/getting-started/test-impact.md`, which is the source of truth. Flows typically live under `apps/mobile/.maestro/` with helpers in `apps/mobile/.maestro/helpers/`. The flow catalog and scoped `maestro test` commands are in `docs/getting-started/maestro-flows.md`. Do not copy rule text here.
+**Checklist executor only.** Runs mobile Maestro rules in `docs/getting-started/test-impact.md` and the catalog in `docs/getting-started/maestro-flows.md`. Do not copy flow lists here.
 
-For general Maestro syntax, selectors, and pitfalls, use a Maestro-focused skill when the project installs one.
+Full workflow: **`change-closeout`**.
 
-## When to Use
+## Contract
 
-### Use when
+### Inputs
 
-- Mobile screens, copy, navigation, selectors, or accessibility names changed
-- A user-visible path has no flow yet
+- Task diff; mobile screens, copy, selectors, a11y names
+- `apps/mobile/.maestro/` (or repo path from docs)
+
+### Outputs
+
+| Field | Content |
+| ----- | ------- |
+| `status` | **OK**, **Needs changes**, **Not verified**, or **Not applicable** |
+| `evidence[]` | Flows selected, catalog updates, run commands |
+| `blockers[]` | Flows to add/update, device run needed |
+
+## When to use
+
+### Standalone
+
+- Mobile UI task before merge
+- User asks for Maestro impact only
+
+### From `change-closeout`
+
+- Orchestrator routes mobile user-visible changes here
 
 ### Do not use when
 
-- The change is API-only or admin-only with no mobile UI effect (report Maestro as **Not applicable**; run `test-impact-check` for unit/API tests)
+- No mobile UI effect (**Not applicable**); use `test-impact-check` for API/unit when applicable
 
-## Inputs
+## Rule documents
 
-- The task context and the screens, copy, and components that changed
-- `apps/mobile/.maestro/` and the catalog in `docs/getting-started/maestro-flows.md`
+- **`docs/getting-started/test-impact.md`**
+- **`docs/getting-started/maestro-flows.md`** when Maestro applies
 
-## Outputs
-
-- The list of selected flows and why each was selected
-- Updated or new flows, and updated helpers only when a selected flow uses them
-- A status: **OK**, **Needs changes**, **Not verified**, or **Not applicable**
+If `test-impact.md` missing: **Needs changes**, `blockers`: **`change-closeout`** step 0. If Maestro applies and `maestro-flows.md` missing: same.
 
 ## Steps
 
-0. **Rule pages present.** If `docs/getting-started/test-impact.md` is missing, run `create-project-documentation`. When mobile Maestro applies and `docs/getting-started/maestro-flows.md` is missing, run `create-project-documentation` with a mobile profile, or tell the user to scaffold first.
-
-1. Select flows from the task context. Search `apps/mobile/.maestro/` (for example `rg "<visible text or testID>" apps/mobile/.maestro`) and the catalog.
-2. Update or create flows, and add new ones to the catalog in `maestro-flows.md`, following `docs/getting-started/test-impact.md`.
-3. Run only the selected files from the mobile app root, or report **Not verified** with the scoped command from the catalog.
-4. For unit/API/package tests on the same task, run `test-impact-check` (this skill focuses on Maestro E2E).
+1. Confirm rule pages exist; if not, return Contract **Needs changes**.
+2. Select flows from context and catalog; search `.maestro/`.
+3. Update or create flows; update catalog when adding flows.
+4. Run selected files only, or **Not verified** with scoped command.
+5. Return Contract fields. Delegate web/API package tests to `test-impact-check` on the same task when needed.
 
 ## Rationalization Traps
 
-| Rationalization                    | Reality                                              |
-| ---------------------------------- | ---------------------------------------------------- |
-| Run the whole suite to be safe     | Scoped tasks run only the selected files             |
-| The flow still passes in theory    | Without a device run, the status is **Not verified** |
-| Rename the label, flows will adapt | Selectors use visible copy; update the flows         |
-| New helper for one flow            | Update a helper only when a selected flow uses it    |
-
-## Red Flags
-
-- A changed label or accessibility name with no flow search
-- Selectors use the wrong locale or stale text
-- The full suite was run for a scoped task
+| Rationalization | Reality |
+| --------------- | ------- |
+| Run whole `.maestro/` folder | Selected files only for scoped tasks |
+| Skip run | **Not verified** with command |
 
 ## Verification
 
-- [ ] Flows selected from the task context, with reasons
-- [ ] Selectors match current visible text and accessibility names
-- [ ] Only the selected flows were run, or **Not verified** with the scoped command
-- [ ] Unit and API tests added or updated for changed logic and routes
+- [ ] Contract complete
+
+## Related
+
+- **`change-closeout`** — orchestrator
+- **`test-impact-check`** — web, API, packages

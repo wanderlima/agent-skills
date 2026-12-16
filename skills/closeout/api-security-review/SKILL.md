@@ -1,13 +1,13 @@
 ---
 name: api-security-review
 description: >-
-  Reviews any change under the API package (for example apps/api) against
-  docs/backend/api-security.md — validation, identity and authorization, abuse
-  limits, safe errors and logs, parameterized queries, secrets, and outbound
-  hosts. Use when adding or changing routes, auth, billing, OAuth, admin APIs,
-  middleware, config, or schema.
-version: 1.1.0
+  Standalone closeout check: executes docs/backend/api-security-review.md against
+  API package changes. Use when routes, auth, middleware, config, or schema
+  change, or when change-closeout invokes the security row. Does not orchestrate
+  full closeout.
+version: 1.2.0
 tags:
+  - closeout-check
   - closeout
   - security
   - api
@@ -19,57 +19,67 @@ tools:
 
 ## Overview
 
-Runs the review in `docs/backend/api-security-review.md`. That page and `docs/backend/api-security.md` are the source of truth. Do not copy the control table here.
+**Checklist executor only.** Runs `docs/backend/api-security-review.md` with controls from `docs/backend/api-security.md`. Do not copy control tables here.
 
-## When to Use
+Full workflow: **`change-closeout`**. Doc bootstrap: orchestrator only.
 
-### Use when
+## Contract
 
-- Anything under the API package changes: routes, auth, billing, OAuth, waitlist, admin, middleware, config, or schema
+### Inputs
+
+- Diff under the repo’s API package (for example `apps/api`)
+- `docs/backend/api-security.md`, `docs/backend/api.md`
+
+### Outputs
+
+| Field | Content |
+| ----- | ------- |
+| `status` | **OK**, **Needs changes**, **Not verified**, or **Not applicable** |
+| `evidence[]` | Per-control results with code/test cites |
+| `blockers[]` | Missing controls, doc updates, tests still needed |
+
+## When to use
+
+### Standalone
+
+- Mid-task API/auth change review
+- User asks for security review on a PR slice
+
+### From `change-closeout`
+
+- Orchestrator detects API trust boundary change → Security row from Contract output
 
 ### Do not use when
 
-- The change does not cross the API trust boundary (report **Not applicable**)
+- Change does not cross API boundary (**Not applicable**)
 
-## Inputs
+## Rule documents
 
-- The diff under `apps/api` (or the repo’s documented API root)
-- `docs/backend/api-security.md` and `docs/backend/api.md`
+- Checklist: **`docs/backend/api-security-review.md`**
+- Controls: **`docs/backend/api-security.md`**
 
-## Outputs
-
-- A per-control result with evidence (code or tests)
-- A status: **OK**, **Needs changes**, **Not verified**, or **Not applicable**
+If either is missing: **Needs changes**, `blockers`: **`change-closeout`** step 0 / `create-project-documentation`.
 
 ## Steps
 
-0. **Rule pages present.** If `docs/backend/api-security.md` or `docs/backend/api-security-review.md` is missing, run `create-project-documentation`, or tell the user to run it first.
-
-1. Read `docs/backend/api-security.md` before editing.
-2. Check each control in [check each control on every touched route](docs/backend/api-security-review.md#check-each-control-on-every-touched-route) on every touched route.
-3. Update contracts and docs: [update contracts and docs](docs/backend/api-security-review.md#update-contracts-and-docs).
-4. Close the item as described in [close the item](docs/backend/api-security-review.md#close-the-item).
+1. Confirm rule pages exist; if not, return Contract **Needs changes**.
+2. Read `docs/backend/api-security.md` before evaluating edits.
+3. Apply [check each control on every touched route](docs/backend/api-security-review.md#check-each-control-on-every-touched-route).
+4. [Update contracts and docs](docs/backend/api-security-review.md#update-contracts-and-docs) when required.
+5. Return Contract fields.
 
 ## Rationalization Traps
 
-| Rationalization                                | Reality                                                             |
-| ---------------------------------------------- | ------------------------------------------------------------------- |
-| Authorization can come after the handler logic | Identity then authorization, before any data access                 |
-| Fail open so users are not blocked             | Abuse budgets on sensitive endpoints fail closed per project policy |
-| A detailed error helps debugging               | Errors and logs stay generic and content-free                       |
-| Owner scoping is implied by the session        | Every query must filter by the owner explicitly                     |
-
-## Red Flags
-
-- A route parses JSON before the body size cap
-- A query builds SQL with string concatenation
-- A new outbound host is not in the documented allow list
-- A log line includes user content or secrets
+| Rationalization | Reality |
+| --------------- | ------- |
+| Auth after handler | Identity and authorization before data access |
+| Detailed errors help debug | Generic errors per guideline |
 
 ## Verification
 
-- [ ] `docs/backend/api-security.md` read before editing
-- [ ] Each control checked on every touched route
-- [ ] Migration, OpenAPI, and `docs/backend/api.md` updated when needed
-- [ ] Tests cover changed routes
-- [ ] Status reported with guideline sections and evidence
+- [ ] Controls checked on every touched route
+- [ ] Contract complete
+
+## Related
+
+- **`change-closeout`** — full closeout orchestrator

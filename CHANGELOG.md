@@ -25,6 +25,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Renamed **`scaffold-project-docs`** → **`create-project-documentation`** — broader doc templates (product features index, technical stubs, ADR layout, agent-skills page, optional `AGENTS.md`); install with `--skill create-project-documentation`
 - Closeout skills (1.1.0) — step 0: when required `docs/` rule paths are missing, run `create-project-documentation` / `scaffold-design-guidelines` or tell the user; do not fail silently
 - **`change-closeout`** (1.2.0) — test routing: `test-impact-check` for web/API/packages; `test-impact-maestro` for mobile UI
+- **`change-closeout`** (1.3.0) — orchestrator-only: doc bootstrap step 0 only here; invokes closeout-check skills via Invocation table; owns docs/native rows
+- Closeout-check skills — **Contract** (status, evidence, blockers); standalone or orchestrator-invoked; slim missing-doc handling (no inline scaffold)
 - `prepare-git-commit` — aligned with project commit-standard doc links, generated-artifact staging guardrails, and intent-focused commit body rules (still never runs `git commit` or `git push`)
 - `docs/skill-anatomy.md` — documents `closeout/`, `design/`, and doc bootstrap skills
 - `README.md` — bootstrap-before-closeout order and missing-doc → scaffold mapping

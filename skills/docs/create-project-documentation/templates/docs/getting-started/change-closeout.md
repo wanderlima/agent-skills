@@ -1,6 +1,11 @@
 # Change closeout
 
-What to do before a task that edits code, config, or documented behavior is reported as done. Install skill `change-closeout` from [wanderlima/agent-skills](https://github.com/wanderlima/agent-skills) to run this page as a checklist.
+What to do before a task that edits code, config, or documented behavior is reported as done.
+
+- Skill **`change-closeout`** is the **orchestrator**: doc path bootstrap, verify, invokes check skills, docs/changelog, native build, final report.
+- Check skills (`data-impact-check`, `design-review`, `api-security-review`, `test-impact-check`, `test-impact-maestro`) are **independent** — run mid-task or when the orchestrator invokes them. Each executes one rule page in this repo; they do not replace the full workflow.
+
+Install from [wanderlima/agent-skills](https://github.com/wanderlima/agent-skills).
 
 The closeout has two halves: **mechanical checks** (local verify) and **review checks** (reported with a status).
 

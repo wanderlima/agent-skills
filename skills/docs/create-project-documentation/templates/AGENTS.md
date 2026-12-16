@@ -14,7 +14,9 @@ When UI changes apply, read [design review](docs/design/design-review.md) after 
 
 ## Change closeout
 
-Install skill `change-closeout` from [wanderlima/agent-skills](https://github.com/wanderlima/agent-skills). Report each row as **OK**, **Needs changes**, **Not verified**, or **Not applicable**. Mechanical verify output belongs in the PR description, not as extra rows.
+Use skill **`change-closeout`** for full closeout (orchestrator — invokes check skills; does not inline their checklists). You may run a single **closeout-check** skill mid-task (`data-impact-check`, `design-review`, `api-security-review`, `test-impact-check`, `test-impact-maestro`) when only one domain applies.
+
+Report each row as **OK**, **Needs changes**, **Not verified**, or **Not applicable**. Mechanical verify output belongs in the PR description, not as extra rows.
 
 | Closeout check | Skill | When | Rule doc |
 | -------------- | ----- | ---- | -------- |
