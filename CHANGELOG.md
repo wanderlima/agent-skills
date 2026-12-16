@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+## [1.1.1] - 2026-12-16
+
+### Fixed
+
+- **`write-adr`** — bundle ADR body template under `templates/0000-example-use-this-template.md`; step 0 scaffolds missing `docs/adr/` (README or `0000` example); step 2 reads the bundled template first (consumer `docs/adr/0000-…` optional for parity). Removes monorepo cross-skill template path.
+
+### Changed
+
+- `docs/skill-anatomy.md` — document self-contained skill folders vs consumer-repo `docs/` paths and forbid cross-skill `skills/...` runtime paths in `SKILL.md`
+
 ## [1.1.0] - 2026-12-16
 
 ### Added

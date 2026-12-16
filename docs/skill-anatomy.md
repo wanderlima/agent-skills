@@ -450,7 +450,7 @@ Prefer verb-first names for action-oriented skills.
 
 ## Cross-skill references
 
-Reference other skills by name.
+Reference other skills by **name** (for example `create-project-documentation`), not by repository paths such as `skills/docs/other-skill/...`.
 
 Do not duplicate their logic.
 
@@ -463,6 +463,18 @@ For PDF exports, use `local-md-mermaid-pdf`.
 ```
 
 Skills should compose.
+
+### Self-contained skill folders
+
+`npx skills add … --skill <name>` copies **one skill directory** into `.agents/skills/<name>/`. Other skills’ files are not installed.
+
+| Path kind | Meaning |
+| --- | --- |
+| `templates/`, `scripts/`, assets next to `SKILL.md` | **Bundle here.** Refer with paths relative to the skill folder (for example `templates/foo.md`). skills.sh copies the whole folder. |
+| `docs/...` in step text | **Consumer repo** paths in the project where the skill runs — not files inside agent-skills. Missing paths are expected until bootstrap skills run. |
+| `skills/<category>/<skill>/...` in `SKILL.md` | **Avoid.** Use a bundled copy under `templates/` instead of pointing at another skill’s tree. |
+
+Maintainership links in root `README.md` may use `skills/...` paths on GitHub; agents at runtime should only read paths inside the installed skill folder or the consumer repo.
 
 ---
 
