@@ -7,6 +7,8 @@ Open-source agent skills by [Wander Lima](https://github.com/wanderlima), instal
 
 This repository is developed and maintained with support from [Lima Labs](https://limalabs.co).
 
+**Current release:** [v1.0.0](https://github.com/wanderlima/agent-skills/releases/tag/v1.0.0) — see [CHANGELOG.md](CHANGELOG.md).
+
 Works with **Grok Build**, [VS Code](https://code.visualstudio.com/) (via AI extensions such as Claude Code and GitHub Copilot), [OpenClaw](https://openclaw.ai/), and [Claude](https://claude.ai/) (Claude Code, Claude Desktop, and other agents that load `SKILL.md` files).
 
 ## Install

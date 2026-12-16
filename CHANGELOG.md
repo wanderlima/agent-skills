@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+## [1.0.0] - 2026-12-16
+
+### Added
+
 - **Change closeout** skills under `skills/closeout/`: `change-closeout`, `data-impact-check`, `design-review`, `api-security-review`, `test-impact-maestro`
 - **Bootstrap** skills: `create-project-documentation` (`skills/docs/create-project-documentation/`) and `scaffold-design-guidelines` (`skills/design/scaffold-design-guidelines/`) with generic embedded templates for greenfield `docs/` trees
 - **`extract-design-guidelines`** (`skills/design/extract-design-guidelines/`) — discovers tokens and UI patterns in the target repo and writes evidence-backed `docs/design/` pages (complements scaffold stubs)
@@ -103,7 +107,8 @@ This reorganization is fully compatible with [skills.sh](https://skills.sh/) CLI
 - Repository layout compatible with [skills.sh](https://skills.sh/) (`skills/<name>/SKILL.md`)
 - E2E validation script for `local-md-mermaid-pdf`
 
-[Unreleased]: https://github.com/wanderlima/agent-skills/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/wanderlima/agent-skills/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/wanderlima/agent-skills/compare/v0.4.00...v1.0.0
 [0.5.0]: https://github.com/wanderlima/agent-skills/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/wanderlima/agent-skills/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/wanderlima/agent-skills/compare/v0.2.00...v0.3.0
