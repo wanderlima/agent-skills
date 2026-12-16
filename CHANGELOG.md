@@ -7,6 +7,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Change closeout** skills under `skills/closeout/`: `change-closeout`, `data-impact-check`, `design-review`, `api-security-review`, `test-impact-maestro`
+- **Bootstrap** skills: `create-project-documentation` (`skills/docs/create-project-documentation/`) and `scaffold-design-guidelines` (`skills/design/scaffold-design-guidelines/`) with generic embedded templates for greenfield `docs/` trees
+- **`extract-design-guidelines`** (`skills/design/extract-design-guidelines/`) — discovers tokens and UI patterns in the target repo and writes evidence-backed `docs/design/` pages (complements scaffold stubs)
+- **`sync-design-guidelines-from-figma`** — persists Figma URLs in `docs/design/` and optional MCP-based token/component sync (**source: Figma** vs **source: code**)
+- **`test-impact-check`** — web, API, and package scoped tests (complements `test-impact-maestro` for mobile Maestro)
+- **`prepare-pull-request`** — PR title/body markdown with verify and closeout table (does not open PR unless asked)
+- **`extract-architecture`** — evidence-backed `docs/technical/` from monorepo layout and tooling
+- **`adopt-local-verify`** (`skills/tooling/adopt-local-verify/`) — `verify` / `verify:fast` adoption and `commands.md` updates
+- **`write-adr`** — guided ADR authoring and `docs/adr/README.md` index updates
+- **`organize-docs-and-agents`** — `docs/index.md` catalog, slim `AGENTS.md`, `.agents/skills/` audit vs `agent-skills.md`
+- `README.md` — full skill catalog, closeout check mapping table, and install commands for closeout skills
+
+### Changed
+
+- Renamed **`scaffold-project-docs`** → **`create-project-documentation`** — broader doc templates (product features index, technical stubs, ADR layout, agent-skills page, optional `AGENTS.md`); install with `--skill create-project-documentation`
+- Closeout skills (1.1.0) — step 0: when required `docs/` rule paths are missing, run `create-project-documentation` / `scaffold-design-guidelines` or tell the user; do not fail silently
+- **`change-closeout`** (1.2.0) — test routing: `test-impact-check` for web/API/packages; `test-impact-maestro` for mobile UI
+- **`change-closeout`** (1.3.0) — orchestrator-only: doc bootstrap step 0 only here; invokes closeout-check skills via Invocation table; owns docs/native rows
+- Closeout-check skills — **Contract** (status, evidence, blockers); standalone or orchestrator-invoked; slim missing-doc handling (no inline scaffold)
+- **`change-closeout`** (1.4.0) — `observability-impact-check` in Invocation table; template `docs/getting-started/observability-impact.md`
+- **`mobile-expo/`** — `expo-native-build-notice`, `expo-ota-impact`, `expo-config-audit`
+- **`install-recommended-skills`** — dry-run installs from project `agent-skills.md`
+- README **Recommended install bundles** (minimal / standard / full)
+- `prepare-git-commit` — aligned with project commit-standard doc links, generated-artifact staging guardrails, and intent-focused commit body rules (still never runs `git commit` or `git push`)
+- `docs/skill-anatomy.md` — documents `closeout/`, `design/`, and doc bootstrap skills
+- `README.md` — bootstrap-before-closeout order and missing-doc → scaffold mapping
+- User-facing docs — **Grok Build** wording for the agent product (skills.sh `-a cursor` slug and `~/.cursor/skills/` paths unchanged)
+
 ## [0.5.0] - 2026-10-19
 
 ### Changed
@@ -21,7 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Note
 
-This reorganization is fully compatible with [skills.sh](https://skills.sh/) CLI discovery (tested with `npx skills add . -l`). Future releases will add a `mobile-expo/` category for React Native and Expo workflows.
+This reorganization is fully compatible with [skills.sh](https://skills.sh/) CLI discovery (tested with `npx skills add . -l`). `mobile-expo/` category ships Expo/React Native workflow skills wired to project docs.
 
 ## [0.4.0] - 2026-06-22 (Previously Unreleased)
 
