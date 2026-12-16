@@ -1,7 +1,7 @@
 ---
 name: create-project-documentation
 description: >-
-  Creates or bootstraps the Lima Labs documentation tree in the target repository:
+  Creates or bootstraps the recommended project documentation tree in the target repository:
   getting-started, product, technical, ADRs, backend security stubs, changelog layout,
   and docs index — plus optional AGENTS.md. Use when the user asks to create project
   docs, bootstrap a doc tree, add AGENTS.md companion docs, document a new repo, or when
@@ -28,8 +28,8 @@ Templates live in `templates/` next to this file (under `templates/docs/` and `t
 ### Use when
 
 - The user asks to create, bootstrap, or scaffold project documentation
-- The repository has no `docs/` tree or is missing Lima Labs closeout rule paths
-- The user is adopting Lima Labs closeout on a new or greenfield project
+- The repository has no `docs/` tree or is missing change-closeout rule paths
+- The user is adopting change closeout on a new or greenfield project
 - `change-closeout` step 0 directed you here
 
 ### Do not use when

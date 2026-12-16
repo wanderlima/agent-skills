@@ -1,6 +1,6 @@
 # Getting started
 
-This documentation set supports Lima Labs change closeout and agent skills from [wanderlima/agent-skills](https://github.com/wanderlima/agent-skills).
+This documentation set supports change closeout and agent skills from [wanderlima/agent-skills](https://github.com/wanderlima/agent-skills).
 
 ## What to customize first
 

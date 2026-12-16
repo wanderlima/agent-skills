@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Lima Labs **change closeout** skills under `skills/closeout/`: `change-closeout`, `data-impact-check`, `design-review`, `api-security-review`, `test-impact-maestro`
+- **Change closeout** skills under `skills/closeout/`: `change-closeout`, `data-impact-check`, `design-review`, `api-security-review`, `test-impact-maestro`
 - **Bootstrap** skills: `create-project-documentation` (`skills/docs/create-project-documentation/`) and `scaffold-design-guidelines` (`skills/design/scaffold-design-guidelines/`) with generic embedded templates for greenfield `docs/` trees
 - `README.md` — full skill catalog, closeout check mapping table, and install commands for closeout skills
 
@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Renamed **`scaffold-project-docs`** → **`create-project-documentation`** — broader doc templates (product features index, technical stubs, ADR layout, agent-skills page, optional `AGENTS.md`); install with `--skill create-project-documentation`
 - Closeout skills (1.1.0) — step 0: when required `docs/` rule paths are missing, run `create-project-documentation` / `scaffold-design-guidelines` or tell the user; do not fail silently
-- `prepare-git-commit` — aligned with Lima Labs commit standard doc links, generated-artifact staging guardrails, and intent-focused commit body rules (still never runs `git commit` or `git push`)
+- `prepare-git-commit` — aligned with project commit-standard doc links, generated-artifact staging guardrails, and intent-focused commit body rules (still never runs `git commit` or `git push`)
 - `docs/skill-anatomy.md` — documents `closeout/`, `design/`, and doc bootstrap skills
 - `README.md` — bootstrap-before-closeout order and missing-doc → scaffold mapping
 

@@ -1,7 +1,7 @@
 ---
 name: change-closeout
 description: >-
-  Runs the Lima Labs change closeout before finishing any task that edits code,
+  Runs the project change closeout before finishing any task that edits code,
   config, or documented behavior. Confirms local verify covers mechanical checks,
   runs data, test, design, and API security checks when applicable, updates docs,
   states native build impact, and writes the final status report. Use when closing

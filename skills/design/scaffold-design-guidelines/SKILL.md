@@ -20,7 +20,7 @@ tools:
 
 ## Overview
 
-Copies generic templates from `templates/docs/design/` into the target repository. Content is adapted from public Lima Labs patterns only — no product names, mascots, or private routes.
+Copies generic templates from `templates/docs/design/` into the target repository. Content is product-neutral — no product names, mascots, or private routes.
 
 Run after `create-project-documentation` when the project has user-visible UI (web, admin, or mobile).
 

@@ -3,7 +3,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![skills.sh](https://img.shields.io/badge/skills.sh-installable-green)](https://skills.sh/)
 
-A collection of open-source agent skills installable via [skills.sh](https://skills.sh/).
+Open-source agent skills by [Wander Lima](https://github.com/wanderlima), installable via [skills.sh](https://skills.sh/).
+
+This repository is developed and maintained with support from [Lima Labs](https://limalabs.co).
 
 Works with [Cursor](https://cursor.com/), [VS Code](https://code.visualstudio.com/) (via AI extensions such as Claude Code and GitHub Copilot), [OpenClaw](https://openclaw.ai/), and [Claude](https://claude.ai/) (Claude Code, Claude Desktop, and other agents that load `SKILL.md` files).
 
@@ -100,7 +102,7 @@ Skills are organized by category for easier discovery and maintenance.
 
 ### Create project documentation
 
-Use this skill to bootstrap a Lima Labs `docs/` tree (getting-started, product, technical, ADRs, backend stubs, changelog layout) and optionally root `AGENTS.md` — not only closeout minimums.
+Use this skill to bootstrap the recommended project `docs/` layout (getting-started, product, technical, ADRs, backend stubs, changelog layout) and optionally root `AGENTS.md` — not only closeout minimums.
 
 ```bash
 npx skills add wanderlima/agent-skills --skill create-project-documentation
@@ -116,7 +118,7 @@ Order: **create-project-documentation** → **scaffold-design-guidelines** (if t
 
 The former `scaffold-project-docs` skill was renamed to **create-project-documentation**; use the command above (no separate scaffold skill).
 
-### Change closeout (Lima Labs)
+### Change closeout
 
 Skills for the review half of [change closeout](https://github.com/wanderlima/agent-skills/blob/main/skills/closeout/change-closeout/SKILL.md): checks that local `verify` cannot judge. Each skill points at **your repo’s** `docs/` pages (for example `docs/getting-started/change-closeout.md`, `apps/api`). Run the bootstrap skills first when those pages do not exist yet.
 
@@ -152,7 +154,7 @@ Mechanical `verify` / `verify:fast` output belongs in the PR description, not as
 
 | Skill | Description | Install |
 |-------|-------------|---------|
-| [create-project-documentation](skills/docs/create-project-documentation/) | Creates Lima Labs `docs/` taxonomy (including product, technical, ADR stubs) and closeout rule pages from embedded templates | `npx skills add wanderlima/agent-skills --skill create-project-documentation` |
+| [create-project-documentation](skills/docs/create-project-documentation/) | Creates the recommended `docs/` taxonomy (including product, technical, ADR stubs) and closeout rule pages from embedded templates | `npx skills add wanderlima/agent-skills --skill create-project-documentation` |
 | [scaffold-design-guidelines](skills/design/scaffold-design-guidelines/) | Creates `docs/design/` index, design-review checklist, and guideline stubs | `npx skills add wanderlima/agent-skills --skill scaffold-design-guidelines` |
 | [local-md-mermaid-pdf](skills/docs/local-md-mermaid-pdf/) | Converts Markdown with Mermaid charts to PDF using local tools (`mmdc`, `md-to-pdf`) | `npx skills add wanderlima/agent-skills --skill local-md-mermaid-pdf` |
 
@@ -175,7 +177,7 @@ agent-skills/
 │   ├── git/                  # Git & version control
 │   │   └── prepare-git-commit/
 │   │       └── SKILL.md
-│   ├── closeout/             # Lima Labs change closeout
+│   ├── closeout/             # Change closeout workflow
 │   │   ├── change-closeout/
 │   │   ├── data-impact-check/
 │   │   ├── design-review/
