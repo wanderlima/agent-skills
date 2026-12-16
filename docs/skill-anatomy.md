@@ -49,6 +49,8 @@ The [skills.sh](https://skills.sh/) CLI discovers skills up to 3 levels deep:
 - `design/` — Design docs bootstrap (`scaffold-design-guidelines`), code extraction (`extract-design-guidelines`), Figma sync (`sync-design-guidelines-from-figma`)
 - `docs/` — Documentation scaffolding, catalog/AGENTS organization, extraction, ADRs, and export (Markdown, PDF)
 - `tooling/` — Adopt scripts and conventions in existing repos (for example local verify)
+- `engineering/` — Pre-implementation analysis and implementation gates
+- `qa/` — Manual test planning and scenario generation
 
 When adding a new category, use a clear, descriptive name in lowercase kebab-case.
 

@@ -76,6 +76,8 @@ npx skills add wanderlima/agent-skills --skill extract-architecture
 npx skills add wanderlima/agent-skills --skill organize-docs-and-agents
 npx skills add wanderlima/agent-skills --skill adopt-local-verify
 npx skills add wanderlima/agent-skills --skill install-recommended-skills
+npx skills add wanderlima/agent-skills --skill analyze-before-implement
+npx skills add wanderlima/agent-skills --skill generate-test-scenarios
 ```
 
 Third-party skills belong in your project `docs/getting-started/agent-skills.md`; run **`install-recommended-skills`** to apply only what that catalog documents.
@@ -141,6 +143,18 @@ Skills are organized by category for easier discovery and maintenance.
 |-------|-------------|---------|
 | [prepare-git-commit](skills/git/prepare-git-commit/) | Stages related changes, writes `.git/COMMIT_EDITMSG`, and hands off to the user for local `git commit` (hooks run on their machine) | `npx skills add wanderlima/agent-skills --skill prepare-git-commit` |
 | [prepare-pull-request](skills/git/prepare-pull-request/) | Sync guidance, verify output, and PR title/body markdown with closeout table (does not open PR unless asked) | `npx skills add wanderlima/agent-skills --skill prepare-pull-request` |
+
+### Engineering
+
+| Skill | Description | Install |
+| ----- | ----------- | ------- |
+| [analyze-before-implement](skills/engineering/analyze-before-implement/) | Full or lite pre-implementation task analysis with YES/NO gate; implements only after approval | `npx skills add wanderlima/agent-skills --skill analyze-before-implement` |
+
+### QA
+
+| Skill | Description | Install |
+| ----- | ----------- | ------- |
+| [generate-test-scenarios](skills/qa/generate-test-scenarios/) | Manual test plans with P0/P1/P2 scenarios from tasks, specs, or stories | `npx skills add wanderlima/agent-skills --skill generate-test-scenarios` |
 
 ### Create project documentation
 
@@ -275,6 +289,10 @@ agent-skills/
 │   ├── git/                  # Git & version control
 │   │   ├── prepare-git-commit/
 │   │   └── prepare-pull-request/
+│   ├── engineering/          # Task analysis & implementation gate
+│   │   └── analyze-before-implement/
+│   ├── qa/                   # Manual test planning
+│   │   └── generate-test-scenarios/
 │   ├── closeout/             # Orchestrator + closeout-check skills
 │   │   ├── change-closeout/  # Orchestrator only
 │   │   ├── data-impact-check/
