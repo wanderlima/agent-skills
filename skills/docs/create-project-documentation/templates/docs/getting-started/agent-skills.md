@@ -4,8 +4,8 @@ How agents and humans install skills for this repository.
 
 ## Install layout
 
-- **Project (default):** `.agents/skills/<skill-name>/` — use `npx skills add …` without `-g` in the repo root.
-- **Global (optional):** `~/.cursor/skills/` when using `-a cursor -g`.
+- **Project (default for Grok Build):** `.agents/skills/<skill-name>/` — use `npx skills add …` without `-g` in the repo root.
+- **Global (optional):** legacy `~/.cursor/skills/` when using `-a cursor -g` (skills.sh agent slug for Grok Build).
 - Legacy `.cursor/skills/` in repo root may exist; prefer `.agents/skills/` for new installs.
 
 Run skill `organize-docs-and-agents` to audit `.agents/` and keep this catalog aligned.
@@ -25,7 +25,7 @@ List available skills without installing:
 npx skills add wanderlima/agent-skills -l
 ```
 
-Cursor example (global):
+Grok Build example (global; agent slug `cursor`):
 
 ```bash
 npx skills add wanderlima/agent-skills -a cursor -g

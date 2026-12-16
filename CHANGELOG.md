@@ -35,6 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `prepare-git-commit` — aligned with project commit-standard doc links, generated-artifact staging guardrails, and intent-focused commit body rules (still never runs `git commit` or `git push`)
 - `docs/skill-anatomy.md` — documents `closeout/`, `design/`, and doc bootstrap skills
 - `README.md` — bootstrap-before-closeout order and missing-doc → scaffold mapping
+- User-facing docs — **Grok Build** wording for the agent product (skills.sh `-a cursor` slug and `~/.cursor/skills/` paths unchanged)
 
 ## [0.5.0] - 2026-10-19
 

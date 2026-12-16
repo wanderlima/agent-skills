@@ -61,7 +61,7 @@ git commit -F .git/COMMIT_EDITMSG
 - **Never** amend, squash, or rebase unless explicitly requested
 - **Never** stage secrets (`.env`, `.env*.local`, credentials, tokens)
 - **Never** stage generated native or build artifacts (`ios/`, `android/`, `dist/`, and similar) unless explicitly required
-- **Never** add `Co-authored-by:`, `Made-with: Cursor`, or any AI/editor attribution
+- **Never** add `Co-authored-by:`, `Made-with: Grok Build`, or any AI/editor attribution
 - Commit message language: **en-US**
 
 ## Steps

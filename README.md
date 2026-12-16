@@ -7,7 +7,7 @@ Open-source agent skills by [Wander Lima](https://github.com/wanderlima), instal
 
 This repository is developed and maintained with support from [Lima Labs](https://limalabs.co).
 
-Works with [Cursor](https://cursor.com/), [VS Code](https://code.visualstudio.com/) (via AI extensions such as Claude Code and GitHub Copilot), [OpenClaw](https://openclaw.ai/), and [Claude](https://claude.ai/) (Claude Code, Claude Desktop, and other agents that load `SKILL.md` files).
+Works with **Grok Build**, [VS Code](https://code.visualstudio.com/) (via AI extensions such as Claude Code and GitHub Copilot), [OpenClaw](https://openclaw.ai/), and [Claude](https://claude.ai/) (Claude Code, Claude Desktop, and other agents that load `SKILL.md` files).
 
 ## Install
 
@@ -78,15 +78,15 @@ npx skills add wanderlima/agent-skills --skill install-recommended-skills
 
 Third-party skills belong in your project `docs/getting-started/agent-skills.md`; run **`install-recommended-skills`** to apply only what that catalog documents.
 
-### Cursor
+### Grok Build
 
-Install via [skills.sh](https://skills.sh/) — skills land in `.agents/skills/` (project) or `~/.cursor/skills/` (global):
+Install via [skills.sh](https://skills.sh/) — skills land in **`.agents/skills/`** in the project (default for Grok Build). Global install uses legacy `~/.cursor/skills/` when you pass the Grok Build agent slug:
 
 ```bash
 npx skills add wanderlima/agent-skills -a cursor -g
 ```
 
-The CLI auto-detects Cursor when present. Installed skills are picked up automatically in Cursor chat.
+(`cursor` is the skills.sh agent slug for Grok Build.) The CLI auto-detects Grok Build when present. Installed skills are picked up automatically in agent chat.
 
 ### VS Code
 
@@ -104,7 +104,7 @@ npx skills add wanderlima/agent-skills -a claude-code -g
 npx skills add wanderlima/agent-skills -a copilot -g
 ```
 
-Without `-a`, the CLI tries to detect installed agents and may install to more than one. You can also browse and install from the editor using a [Skills.sh marketplace extension](https://marketplace.visualstudio.com/items?itemName=AbelMak.skills-sh) (works in VS Code, Cursor, and other VSIX-compatible editors).
+Without `-a`, the CLI tries to detect installed agents and may install to more than one. You can also browse and install from the editor using a [Skills.sh marketplace extension](https://marketplace.visualstudio.com/items?itemName=AbelMak.skills-sh) (works in VS Code, Grok Build, and other VSIX-compatible editors).
 
 ### OpenClaw
 

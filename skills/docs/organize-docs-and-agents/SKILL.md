@@ -86,7 +86,7 @@ Complements **`create-project-documentation`** (bootstrap tree) and **`change-cl
    - Apply edits only after user approves the plan (or small changes inline when user asked to proceed).
 
 4. **`.agents/` pass.**
-   - Default install target: **`.agents/skills/<skill-name>/`** (skills.sh / Cursor project install).
+   - Default install target: **`.agents/skills/<skill-name>/`** (skills.sh / Grok Build project install).
    - Note legacy: global `~/.cursor/skills/` or `.cursor/skills/` — document in `agent-skills.md`, do not migrate without user ask.
    - List `.agents/skills/*`: symlink vs copy, broken `SKILL.md`, duplicate skill names.
    - Update `docs/getting-started/agent-skills.md` catalog table with recommended `npx skills add wanderlima/agent-skills --skill <name>` rows for skills this repo expects (include `change-closeout`, `create-project-documentation`, and domain skills as appropriate).
