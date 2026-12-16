@@ -2,6 +2,14 @@
 
 How agents and humans install skills for this repository.
 
+## Install layout
+
+- **Project (default):** `.agents/skills/<skill-name>/` — use `npx skills add …` without `-g` in the repo root.
+- **Global (optional):** `~/.cursor/skills/` when using `-a cursor -g`.
+- Legacy `.cursor/skills/` in repo root may exist; prefer `.agents/skills/` for new installs.
+
+Run skill `organize-docs-and-agents` to audit `.agents/` and keep this catalog aligned.
+
 ## Public skills (wanderlima/agent-skills)
 
 Install from [skills.sh](https://skills.sh/) into the project or globally:
@@ -53,6 +61,7 @@ After [change closeout](change-closeout.md) docs exist, install at minimum:
 | `adopt-local-verify` | Repo lacks `verify` scripts or command placeholders |
 | `extract-architecture` | Technical docs need content from the codebase |
 | `write-adr` | Record a significant architecture decision |
+| `organize-docs-and-agents` | Catalog `docs/index.md`, trim AGENTS, audit `.agents/skills` |
 
 Rule pages live under `docs/`; skills read those paths in **your** repo, not copies inside the skill package.
 

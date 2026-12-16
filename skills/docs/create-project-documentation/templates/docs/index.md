@@ -1,6 +1,6 @@
 # Project documentation
 
-American English. Link from here when you add folders or reading paths.
+American English. **Catalog** — short blurbs and links only; keep full content in linked pages. Run skill `organize-docs-and-agents` to audit orphans and trim `AGENTS.md`.
 
 ## Getting started
 

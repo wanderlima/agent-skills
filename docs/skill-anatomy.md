@@ -46,7 +46,7 @@ The [skills.sh](https://skills.sh/) CLI discovers skills up to 3 levels deep:
 - `git/` — Git and version control workflows (staging, commits, PR drafts)
 - `closeout/` — **`change-closeout`** orchestrator plus independent **closeout-check** skills (`data-impact-check`, `design-review`, `api-security-review`, `test-impact-check`, `test-impact-maestro`). Orchestrator invokes checks; check skills execute one rule doc and return status/evidence/blockers — no duplicated checklists in the orchestrator.
 - `design/` — Design docs bootstrap (`scaffold-design-guidelines`), code extraction (`extract-design-guidelines`), Figma sync (`sync-design-guidelines-from-figma`)
-- `docs/` — Documentation scaffolding, extraction, ADRs, and export (Markdown, PDF)
+- `docs/` — Documentation scaffolding, catalog/AGENTS organization, extraction, ADRs, and export (Markdown, PDF)
 - `tooling/` — Adopt scripts and conventions in existing repos (for example local verify)
 
 When adding a new category, use a clear, descriptive name in lowercase kebab-case.

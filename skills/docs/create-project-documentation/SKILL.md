@@ -82,7 +82,7 @@ Configurable placeholders (set before copying):
 5. **Write files.** Create directories as needed. Write each template to the same path under the repo root (strip the `templates/` prefix). Respect the skip-if-exists rule.
 6. **Mobile extras.** When profile includes `mobile`, ensure `docs/getting-started/maestro-flows.md` and the native build section in `change-closeout.md` stay present.
 7. **Design docs.** This skill notes `docs/design/` in `docs/index.md` only. When UI work is expected, tell the user to run `scaffold-design-guidelines` next, then `extract-design-guidelines` when the repo has UI or theme code to document.
-8. **Report.** List created and skipped paths. Remind: customize `commands.md` and verify scripts → install closeout skills → use `change-closeout`.
+8. **Report.** List created and skipped paths. Remind: customize `commands.md` and verify scripts → install closeout skills → use `change-closeout`. Suggest `organize-docs-and-agents` when `docs/index.md` should be a link catalog or `AGENTS.md` needs trimming.
 
 ## Files created
 

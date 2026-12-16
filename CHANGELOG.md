@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`extract-architecture`** — evidence-backed `docs/technical/` from monorepo layout and tooling
 - **`adopt-local-verify`** (`skills/tooling/adopt-local-verify/`) — `verify` / `verify:fast` adoption and `commands.md` updates
 - **`write-adr`** — guided ADR authoring and `docs/adr/README.md` index updates
+- **`organize-docs-and-agents`** — `docs/index.md` catalog, slim `AGENTS.md`, `.agents/skills/` audit vs `agent-skills.md`
 - `README.md` — full skill catalog, closeout check mapping table, and install commands for closeout skills
 
 ### Changed

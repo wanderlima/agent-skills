@@ -189,6 +189,7 @@ Three complementary paths after scaffold:
 | Skill | Description | Install |
 |-------|-------------|---------|
 | [create-project-documentation](skills/docs/create-project-documentation/) | Creates the recommended `docs/` taxonomy (including product, technical, ADR stubs) and closeout rule pages from embedded templates | `npx skills add wanderlima/agent-skills --skill create-project-documentation` |
+| [organize-docs-and-agents](skills/docs/organize-docs-and-agents/) | Catalogs `docs/index.md`, trims `AGENTS.md`, audits `.agents/skills` vs `agent-skills.md` | `npx skills add wanderlima/agent-skills --skill organize-docs-and-agents` |
 | [extract-architecture](skills/docs/extract-architecture/) | Mines repo layout and tooling into `docs/technical/` with evidence | `npx skills add wanderlima/agent-skills --skill extract-architecture` |
 | [write-adr](skills/docs/write-adr/) | Authors numbered ADRs and updates `docs/adr/README.md` | `npx skills add wanderlima/agent-skills --skill write-adr` |
 | [scaffold-design-guidelines](skills/design/scaffold-design-guidelines/) | Creates `docs/design/` index, design-review checklist, and guideline stubs | `npx skills add wanderlima/agent-skills --skill scaffold-design-guidelines` |
@@ -232,6 +233,7 @@ agent-skills/
 │   │   └── sync-design-guidelines-from-figma/
 │   ├── docs/                 # Documentation & export
 │   │   ├── create-project-documentation/
+│   │   ├── organize-docs-and-agents/
 │   │   ├── extract-architecture/
 │   │   ├── write-adr/
 │   │   └── local-md-mermaid-pdf/
