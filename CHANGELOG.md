@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- **`write-adr`** — bundle ADR body template under `templates/0000-example-use-this-template.md` instead of referencing `create-project-documentation` paths (broken when only `write-adr` is installed)
+- **`write-adr`** — bundle ADR body template under `templates/0000-example-use-this-template.md`; step 0 scaffolds missing `docs/adr/` (README or `0000` example); step 2 reads the bundled template first (consumer `docs/adr/0000-…` optional for parity). Removes monorepo cross-skill template path.
 
 ### Changed
 

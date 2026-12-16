@@ -5,7 +5,7 @@ description: >-
   next ADR number, fills context/decision/consequences from user input or a task,
   and updates docs/adr/README.md index. Use when recording a significant technical
   decision. Ensures docs/adr/ exists via create-project-documentation when missing.
-version: 1.0.1
+version: 1.0.2
 tags:
   - docs
   - adr
@@ -18,7 +18,7 @@ tools:
 
 ## Overview
 
-Creates one ADR file under `docs/adr/` using the bundled structure in `templates/0000-example-use-this-template.md` (or the target repo’s `docs/adr/0000-example-use-this-template.md` after **`create-project-documentation`**). Updates the index in `docs/adr/README.md`. Does not merge ADRs without user review.
+Creates one ADR file under `docs/adr/` using the bundled template in `templates/0000-example-use-this-template.md` (always available after install). Updates the index in `docs/adr/README.md`. Does not merge ADRs without user review.
 
 ## When to Use
 
@@ -48,11 +48,13 @@ Creates one ADR file under `docs/adr/` using the bundled structure in `templates
 
 ## Steps
 
-0. **ADR folder present.** If `docs/adr/README.md` is missing, run `create-project-documentation` in the target repo, or tell the user to run it first. Do not fail silently.
+0. **ADR scaffold present.** In the **target repository**, if `docs/adr/README.md` or `docs/adr/0000-example-use-this-template.md` is missing:
+   - Prefer running **`create-project-documentation`** (full `docs/` bootstrap), or tell the user to run it.
+   - If the user only needs `docs/adr/` now: create `docs/adr/`, copy `templates/0000-example-use-this-template.md` from this skill folder to `docs/adr/0000-example-use-this-template.md`, and add a minimal `docs/adr/README.md` index (or run **`create-project-documentation`** for the standard index). Do not fail silently.
 
 1. **Allocate number.** List `docs/adr/*.md`; pick next integer (`0001`, `0002`, …). Renumber only when user instructs (avoid collisions).
 
-2. **Load template.** Prefer the target repo’s `docs/adr/0000-example-use-this-template.md` when present; otherwise copy section structure from `templates/0000-example-use-this-template.md` in this skill folder (installed at `.agents/skills/write-adr/templates/`).
+2. **Load template.** **Primary:** read `templates/0000-example-use-this-template.md` next to this skill’s `SKILL.md` (works when installed under `.agents/skills/write-adr/`). **Optional:** if the target repo already has `docs/adr/0000-example-use-this-template.md`, you may use that file instead for parity with project wording. Copy section structure from whichever source you loaded; do not assume the consumer-repo path exists before step 0.
 
 3. **Draft sections.** Fill Context, Decision, Consequences (positive, negative, follow-ups), Alternatives considered. American English; factual tone.
 
