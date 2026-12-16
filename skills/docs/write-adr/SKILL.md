@@ -5,7 +5,7 @@ description: >-
   next ADR number, fills context/decision/consequences from user input or a task,
   and updates docs/adr/README.md index. Use when recording a significant technical
   decision. Ensures docs/adr/ exists via create-project-documentation when missing.
-version: 1.0.0
+version: 1.0.1
 tags:
   - docs
   - adr
@@ -18,7 +18,7 @@ tools:
 
 ## Overview
 
-Creates one ADR file under `docs/adr/` following the project template from **`create-project-documentation`** (`0000-example-use-this-template.md`). Updates the index in `docs/adr/README.md`. Does not merge ADRs without user review.
+Creates one ADR file under `docs/adr/` using the bundled structure in `templates/0000-example-use-this-template.md` (or the target repo’s `docs/adr/0000-example-use-this-template.md` after **`create-project-documentation`**). Updates the index in `docs/adr/README.md`. Does not merge ADRs without user review.
 
 ## When to Use
 
@@ -52,7 +52,7 @@ Creates one ADR file under `docs/adr/` following the project template from **`cr
 
 1. **Allocate number.** List `docs/adr/*.md`; pick next integer (`0001`, `0002`, …). Renumber only when user instructs (avoid collisions).
 
-2. **Load template.** Copy structure from `docs/adr/0000-example-use-this-template.md` (or the skill package template at `skills/docs/create-project-documentation/templates/docs/adr/0000-example-use-this-template.md` when authoring in agent-skills itself).
+2. **Load template.** Prefer the target repo’s `docs/adr/0000-example-use-this-template.md` when present; otherwise copy section structure from `templates/0000-example-use-this-template.md` in this skill folder (installed at `.agents/skills/write-adr/templates/`).
 
 3. **Draft sections.** Fill Context, Decision, Consequences (positive, negative, follow-ups), Alternatives considered. American English; factual tone.
 
