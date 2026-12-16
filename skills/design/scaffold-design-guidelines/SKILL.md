@@ -24,6 +24,8 @@ Copies generic templates from `templates/docs/design/` into the target repositor
 
 Run after `create-project-documentation` when the project has user-visible UI (web, admin, or mobile).
 
+For repos that already have UI and theme code, run **`extract-design-guidelines`** after scaffolding (or when stubs exist) to fill `docs/design/` from the codebase.
+
 ## When to Use
 
 ### Use when
@@ -35,6 +37,7 @@ Run after `create-project-documentation` when the project has user-visible UI (w
 ### Do not use when
 
 - Design docs already exist and are customized (edit in place unless the user asks to replace)
+- The user wants guidelines extracted from existing UI code (use `extract-design-guidelines`)
 - The change has no UI surfaces
 
 ## Inputs
@@ -70,7 +73,7 @@ Placeholder:
 2. **Substitute placeholders** in templates.
 3. **Write files** under `docs/design/`. Skip existing paths by default.
 4. **Link** from `docs/index.md` if that file exists and design links are still placeholders.
-5. **Report** created and skipped files.
+5. **Report** created and skipped files. When the repo contains real UI or theme code, tell the user to run `extract-design-guidelines` next.
 
 ## Rationalization Traps
 

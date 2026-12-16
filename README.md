@@ -111,10 +111,11 @@ npx skills add wanderlima/agent-skills --skill create-project-documentation
 | Step | Skill | Install |
 | ---- | ----- | ------- |
 | 1 | [create-project-documentation](skills/docs/create-project-documentation/) | `npx skills add wanderlima/agent-skills --skill create-project-documentation` |
-| 2 (when UI) | [scaffold-design-guidelines](skills/design/scaffold-design-guidelines/) | `npx skills add wanderlima/agent-skills --skill scaffold-design-guidelines` |
-| 3 | Closeout skills below | e.g. `--skill change-closeout` |
+| 2 (when UI, no `docs/design/`) | [scaffold-design-guidelines](skills/design/scaffold-design-guidelines/) | `npx skills add wanderlima/agent-skills --skill scaffold-design-guidelines` |
+| 3 (when UI code exists) | [extract-design-guidelines](skills/design/extract-design-guidelines/) | `npx skills add wanderlima/agent-skills --skill extract-design-guidelines` |
+| 4 | Closeout skills below | e.g. `--skill change-closeout` |
 
-Order: **create-project-documentation** → **scaffold-design-guidelines** (if the product has UI) → feature work → **change-closeout**. Closeout skills step 0 checks for missing paths and points here instead of failing silently.
+Order: **create-project-documentation** → **scaffold-design-guidelines** (if `docs/design/` is missing) → **extract-design-guidelines** (fill guidelines from code) → feature work → **change-closeout**. Closeout skills step 0 checks for missing paths and points here instead of failing silently.
 
 The former `scaffold-project-docs` skill was renamed to **create-project-documentation**; use the command above (no separate scaffold skill).
 
@@ -148,7 +149,15 @@ Mechanical `verify` / `verify:fast` output belongs in the PR description, not as
 | Missing rule doc | Skill |
 | ---------------- | ----- |
 | `docs/getting-started/*`, `docs/backend/*`, changelog layout | `create-project-documentation` |
-| `docs/design/*` | `scaffold-design-guidelines` |
+| `docs/design/*` (missing) | `scaffold-design-guidelines` |
+| `docs/design/*` (stubs only; UI in repo) | `extract-design-guidelines` |
+
+### Design system documentation
+
+| Skill | Description | Install |
+| ----- | ----------- | ------- |
+| [scaffold-design-guidelines](skills/design/scaffold-design-guidelines/) | Creates empty `docs/design/` stubs for closeout | `npx skills add wanderlima/agent-skills --skill scaffold-design-guidelines` |
+| [extract-design-guidelines](skills/design/extract-design-guidelines/) | Mines theme/UI code and updates `docs/design/` with evidenced tokens and patterns | `npx skills add wanderlima/agent-skills --skill extract-design-guidelines` |
 
 ### Documentation & Export
 
@@ -183,8 +192,9 @@ agent-skills/
 │   │   ├── design-review/
 │   │   ├── api-security-review/
 │   │   └── test-impact-maestro/
-│   ├── design/               # Design doc bootstrap
-│   │   └── scaffold-design-guidelines/
+│   ├── design/               # Design documentation
+│   │   ├── scaffold-design-guidelines/
+│   │   └── extract-design-guidelines/
 │   └── docs/                 # Documentation & export
 │       ├── create-project-documentation/
 │       └── local-md-mermaid-pdf/

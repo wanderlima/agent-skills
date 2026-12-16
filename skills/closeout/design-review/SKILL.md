@@ -43,7 +43,7 @@ Runs the review in `docs/design/design-review.md`, which is the source of truth 
 
 ## Steps
 
-0. **Rule page present.** If `docs/design/design-review.md` is missing, run `scaffold-design-guidelines` in the target repo, or tell the user to run it before this review. Do not report Design **OK** or cite sections that do not exist.
+0. **Rule page present.** If `docs/design/design-review.md` is missing, run `scaffold-design-guidelines` in the target repo, or tell the user to run it before this review. If pages exist but lack project-specific tokens (generic stubs only), run `extract-design-guidelines` or tell the user to run it before claiming guidelines are satisfied. Do not report Design **OK** or cite sections that do not exist.
 
 1. Read the pages listed in [read before building](docs/design/design-review.md#read-before-building) before changing code.
 2. Verify each requirement in [verify each applicable requirement](docs/design/design-review.md#verify-each-applicable-requirement), with evidence from code, tests, or a device or browser check.

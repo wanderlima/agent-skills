@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Change closeout** skills under `skills/closeout/`: `change-closeout`, `data-impact-check`, `design-review`, `api-security-review`, `test-impact-maestro`
 - **Bootstrap** skills: `create-project-documentation` (`skills/docs/create-project-documentation/`) and `scaffold-design-guidelines` (`skills/design/scaffold-design-guidelines/`) with generic embedded templates for greenfield `docs/` trees
+- **`extract-design-guidelines`** (`skills/design/extract-design-guidelines/`) — discovers tokens and UI patterns in the target repo and writes evidence-backed `docs/design/` pages (complements scaffold stubs)
 - `README.md` — full skill catalog, closeout check mapping table, and install commands for closeout skills
 
 ### Changed
