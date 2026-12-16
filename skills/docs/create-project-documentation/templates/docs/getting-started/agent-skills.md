@@ -46,6 +46,7 @@ After [change closeout](change-closeout.md) docs exist, install at minimum:
 | `change-closeout` | Before reporting a coding task done or opening a PR |
 | `create-project-documentation` | Greenfield repo or missing `docs/` rule pages |
 | `scaffold-design-guidelines` | User-visible UI and empty `docs/design/` |
+| `sync-design-guidelines-from-figma` | Figma file URL(s) for design guidelines |
 | `prepare-git-commit` | User asks to stage or write a commit message |
 | `prepare-pull-request` | User wants PR title/body before opening |
 | `test-impact-check` | Web, API, or package test impact |

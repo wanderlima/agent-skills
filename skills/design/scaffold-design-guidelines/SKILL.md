@@ -24,7 +24,7 @@ Copies generic templates from `templates/docs/design/` into the target repositor
 
 Run after `create-project-documentation` when the project has user-visible UI (web, admin, or mobile).
 
-For repos that already have UI and theme code, run **`extract-design-guidelines`** after scaffolding (or when stubs exist) to fill `docs/design/` from the codebase.
+For repos that already have UI and theme code, run **`extract-design-guidelines`** after scaffolding (or when stubs exist) to fill `docs/design/` from the codebase. When the team uses Figma, run **`sync-design-guidelines-from-figma`** and record URLs in **Design sources**.
 
 ## When to Use
 
@@ -38,6 +38,7 @@ For repos that already have UI and theme code, run **`extract-design-guidelines`
 
 - Design docs already exist and are customized (edit in place unless the user asks to replace)
 - The user wants guidelines extracted from existing UI code (use `extract-design-guidelines`)
+- The user has Figma URL(s) to sync (use `sync-design-guidelines-from-figma`)
 - The change has no UI surfaces
 
 ## Inputs
@@ -60,6 +61,7 @@ Placeholder:
 - `docs/design/guidelines/theme-and-tokens.md`
 - `docs/design/guidelines/accessibility.md`
 - Optional mobile section in componentization when surface includes mobile
+- `docs/design/figma.md` — Figma file list stub (linked from index **Design sources**)
 
 ## Constraints
 
@@ -73,7 +75,7 @@ Placeholder:
 2. **Substitute placeholders** in templates.
 3. **Write files** under `docs/design/`. Skip existing paths by default.
 4. **Link** from `docs/index.md` if that file exists and design links are still placeholders.
-5. **Report** created and skipped files. When the repo contains real UI or theme code, tell the user to run `extract-design-guidelines` next.
+5. **Report** created and skipped files. When the repo contains real UI or theme code, tell the user to run `extract-design-guidelines` next. When they use Figma, tell them to run `sync-design-guidelines-from-figma` and add URLs to **Design sources**.
 
 ## Rationalization Traps
 

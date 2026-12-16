@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Change closeout** skills under `skills/closeout/`: `change-closeout`, `data-impact-check`, `design-review`, `api-security-review`, `test-impact-maestro`
 - **Bootstrap** skills: `create-project-documentation` (`skills/docs/create-project-documentation/`) and `scaffold-design-guidelines` (`skills/design/scaffold-design-guidelines/`) with generic embedded templates for greenfield `docs/` trees
 - **`extract-design-guidelines`** (`skills/design/extract-design-guidelines/`) — discovers tokens and UI patterns in the target repo and writes evidence-backed `docs/design/` pages (complements scaffold stubs)
+- **`sync-design-guidelines-from-figma`** — persists Figma URLs in `docs/design/` and optional MCP-based token/component sync (**source: Figma** vs **source: code**)
 - **`test-impact-check`** — web, API, and package scoped tests (complements `test-impact-maestro` for mobile Maestro)
 - **`prepare-pull-request`** — PR title/body markdown with verify and closeout table (does not open PR unless asked)
 - **`extract-architecture`** — evidence-backed `docs/technical/` from monorepo layout and tooling

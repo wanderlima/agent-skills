@@ -12,6 +12,16 @@ Consult this guide when designing, implementing, or reviewing user-visible work.
 - [Theme and tokens](guidelines/theme-and-tokens.md) — semantic colors, spacing, light and dark
 - [Componentization](guidelines/componentization.md) — where UI lives, reuse, thin screens
 
+## Design sources
+
+Record every Figma file the team uses. Do not keep links only in chat or issue comments.
+
+| Name | Figma URL | Scope | Last synced |
+| ---- | --------- | ----- | ----------- |
+| _(add rows)_ | _https://www.figma.com/design/…_ | App / DS | — |
+
+Details: [Figma sources](figma.md). Sync with skill `sync-design-guidelines-from-figma`; implement with `extract-design-guidelines`.
+
 ## Patterns and components
 
 Add pages under `docs/design/patterns/` and `docs/design/components/` as you stabilize reusable UI. Link them from this index.

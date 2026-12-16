@@ -45,7 +45,7 @@ The [skills.sh](https://skills.sh/) CLI discovers skills up to 3 levels deep:
 - `session/` — Session management and continuity (handoffs, file tracking)
 - `git/` — Git and version control workflows (staging, commits, PR drafts)
 - `closeout/` — Change closeout and review checklists (data, design, security, tests)
-- `design/` — Design documentation bootstrap (`scaffold-design-guidelines`) and code-backed extraction (`extract-design-guidelines`)
+- `design/` — Design docs bootstrap (`scaffold-design-guidelines`), code extraction (`extract-design-guidelines`), Figma sync (`sync-design-guidelines-from-figma`)
 - `docs/` — Documentation scaffolding, extraction, ADRs, and export (Markdown, PDF)
 - `tooling/` — Adopt scripts and conventions in existing repos (for example local verify)
 

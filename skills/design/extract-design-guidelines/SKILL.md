@@ -77,31 +77,33 @@ Optional additions when the repo has them:
 
 0. **Paths present.** If `docs/design/design-review.md` or `docs/design/index.md` is missing, run `scaffold-design-guidelines` in the target repo, or tell the user to install and run it first. Do not fail silently. After scaffold, continue extraction into those files.
 
-1. **Confirm scope.** Ask the user when multiple UI apps exist or when extraction should be limited. Default: all detected UI surfaces.
+1. **Figma sources.** Ask whether the project has Figma design file(s). If yes, collect URL(s), add or update rows in **Design sources** on `docs/design/index.md` (name, URL, scope, last synced), and run **`sync-design-guidelines-from-figma`** in the same session when the user wants Figma-aligned tokens — or recommend it immediately after code extract. Never keep provided Figma links only in chat.
 
-2. **Discover sources.** Search the repo systematically. Use the [discovery checklist](#discovery-checklist) below; not every project has every item.
+2. **Confirm scope.** Ask the user when multiple UI apps exist or when extraction should be limited. Default: all detected UI surfaces.
 
-3. **Extract evidence.** For each source, record:
+3. **Discover sources.** Search the repo systematically. Use the [discovery checklist](#discovery-checklist) below; not every project has every item.
+
+4. **Extract evidence.** For each source, record:
    - Token names and resolved values (CSS variables, JS theme objects, Tailwind theme keys, RN `StyleSheet` theme, etc.)
    - Component boundaries (shared UI package, `components/ui`, shadcn `components.json`, Storybook stories)
    - Layout conventions (grid, breakpoints, safe areas)
    - Accessibility signals (`aria-*`, accessibility labels, eslint-plugin-jsx-a11y ignores worth noting)
    - Light/dark or appearance modes if implemented
 
-4. **Normalize for docs.** Group tokens by role (canvas, text, accent, danger, border). Prefer semantic names as documented in code. Note duplication or drift between web and mobile.
+5. **Normalize for docs.** Group tokens by role (canvas, text, accent, danger, border). Prefer semantic names as documented in code. Note duplication or drift between web and mobile. Label code-derived sections **source: code**.
 
-5. **Write `docs/design/`.**
-   - Update `index.md` with surfaces, last-extracted date, and links to code entry points.
-   - Refresh `theme-and-tokens.md` with tables: Token | Value or scale | Source (file).
-   - Update `componentization.md` with directory layout, import conventions, and wrapper components found.
+6. **Write `docs/design/`.**
+   - Update `index.md` with surfaces, last-extracted date, and links to code entry points (preserve **Design sources**).
+   - Refresh `theme-and-tokens.md` with tables: Token | Value or scale | Source (file) | **source: code**
+   - Update `componentization.md` with directory layout, import conventions, and wrapper components found (**source: code**).
    - Update `accessibility.md` with evidenced patterns; list **gaps** (e.g. no focus ring token) as **Needs documentation** or **proposed**.
    - Align `design-review.md` links to the guideline pages; do not duplicate full checklists from closeout templates unless missing.
 
-6. **Flag gaps vs stubs.** Compare written content to scaffold placeholders. List sections still generic and what code paths were not found.
+7. **Flag gaps vs stubs.** Compare written content to scaffold placeholders. List sections still generic and what code paths were not found.
 
-7. **Link from `docs/index.md`** when that file exists and design links are stale.
+8. **Link from `docs/index.md`** when that file exists and design links are stale.
 
-8. **Report** to the user: surfaces, sources scanned, files created/updated, evidenced token count, gaps, and suggested follow-ups (Storybook, Figma, visual regression).
+9. **Report** to the user: surfaces, sources scanned, files created/updated, evidenced token count, gaps, Figma sync status, and suggested follow-ups (Storybook, visual regression).
 
 ## Discovery checklist
 
@@ -157,5 +159,6 @@ Example evidence table row for docs:
 | Skill | When |
 | ----- | ---- |
 | `scaffold-design-guidelines` | `docs/design/` missing; empty stubs only |
+| `sync-design-guidelines-from-figma` | Figma URL(s); tokens from design files |
 | `design-review` | Closeout review against `docs/design/design-review.md` |
 | `create-project-documentation` | Broader `docs/` tree missing |

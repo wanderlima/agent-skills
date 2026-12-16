@@ -114,9 +114,10 @@ npx skills add wanderlima/agent-skills --skill create-project-documentation
 | 1 | [create-project-documentation](skills/docs/create-project-documentation/) | `npx skills add wanderlima/agent-skills --skill create-project-documentation` |
 | 2 (when UI, no `docs/design/`) | [scaffold-design-guidelines](skills/design/scaffold-design-guidelines/) | `npx skills add wanderlima/agent-skills --skill scaffold-design-guidelines` |
 | 3 (when UI code exists) | [extract-design-guidelines](skills/design/extract-design-guidelines/) | `npx skills add wanderlima/agent-skills --skill extract-design-guidelines` |
-| 4 | Closeout skills below | e.g. `--skill change-closeout` |
+| 4 (when Figma is source of truth) | [sync-design-guidelines-from-figma](skills/design/sync-design-guidelines-from-figma/) | `npx skills add wanderlima/agent-skills --skill sync-design-guidelines-from-figma` |
+| 5 | Closeout skills below | e.g. `--skill change-closeout` |
 
-Order: **create-project-documentation** → **scaffold-design-guidelines** (if `docs/design/` is missing) → **extract-design-guidelines** (fill guidelines from code) → feature work → **change-closeout**. Closeout skills step 0 checks for missing paths and points here instead of failing silently.
+Order: **create-project-documentation** → **scaffold-design-guidelines** (if `docs/design/` is missing) → **extract-design-guidelines** (code) and/or **sync-design-guidelines-from-figma** (Figma URLs + optional MCP sync) → feature work → **change-closeout**. Figma links must live in `docs/design/`, not only in chat. Closeout skills step 0 checks for missing paths and points here instead of failing silently.
 
 The former `scaffold-project-docs` skill was renamed to **create-project-documentation**; use the command above (no separate scaffold skill).
 
@@ -155,13 +156,21 @@ Mechanical `verify` / `verify:fast` output belongs in the PR description, not as
 | `docs/getting-started/*`, `docs/backend/*`, changelog layout | `create-project-documentation` |
 | `docs/design/*` (missing) | `scaffold-design-guidelines` |
 | `docs/design/*` (stubs only; UI in repo) | `extract-design-guidelines` |
+| Figma URL provided / design in Figma | `sync-design-guidelines-from-figma` |
 
 ### Design system documentation
+
+Three complementary paths after scaffold:
+
+1. **Scaffold** — empty `docs/design/` stubs (`scaffold-design-guidelines`)
+2. **From code** — tokens and components from the repo (`extract-design-guidelines`)
+3. **From Figma** — persist file URLs in **Design sources**; optional token sync via Figma MCP (`sync-design-guidelines-from-figma`)
 
 | Skill | Description | Install |
 | ----- | ----------- | ------- |
 | [scaffold-design-guidelines](skills/design/scaffold-design-guidelines/) | Creates empty `docs/design/` stubs for closeout | `npx skills add wanderlima/agent-skills --skill scaffold-design-guidelines` |
 | [extract-design-guidelines](skills/design/extract-design-guidelines/) | Mines theme/UI code and updates `docs/design/` with evidenced tokens and patterns | `npx skills add wanderlima/agent-skills --skill extract-design-guidelines` |
+| [sync-design-guidelines-from-figma](skills/design/sync-design-guidelines-from-figma/) | Records Figma URLs in `docs/design/` and merges Figma-sourced guidelines (MCP optional) | `npx skills add wanderlima/agent-skills --skill sync-design-guidelines-from-figma` |
 
 ### Documentation & Export
 
@@ -207,7 +216,8 @@ agent-skills/
 │   │   └── test-impact-maestro/
 │   ├── design/               # Design documentation
 │   │   ├── scaffold-design-guidelines/
-│   │   └── extract-design-guidelines/
+│   │   ├── extract-design-guidelines/
+│   │   └── sync-design-guidelines-from-figma/
 │   ├── docs/                 # Documentation & export
 │   │   ├── create-project-documentation/
 │   │   ├── extract-architecture/
