@@ -137,4 +137,5 @@ Complements **`create-project-documentation`** (bootstrap tree) and **`change-cl
 | ----- | ---- |
 | `create-project-documentation` | Missing `docs/` tree |
 | `change-closeout` | Full closeout orchestrator |
+| `install-recommended-skills` | Apply catalog installs after audit |
 | `extract-architecture` / design extract skills | Fill stub pages after catalog exists |

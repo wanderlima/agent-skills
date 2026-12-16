@@ -14,7 +14,7 @@ When UI changes apply, read [design review](docs/design/design-review.md) after 
 
 ## Change closeout
 
-Use skill **`change-closeout`** for full closeout (orchestrator — invokes check skills; does not inline their checklists). You may run a single **closeout-check** skill mid-task (`data-impact-check`, `design-review`, `api-security-review`, `test-impact-check`, `test-impact-maestro`) when only one domain applies.
+Use skill **`change-closeout`** for full closeout (orchestrator — invokes check skills; does not inline their checklists). You may run a single **closeout-check** skill mid-task (`data-impact-check`, `design-review`, `api-security-review`, `test-impact-check`, `test-impact-maestro`, `observability-impact-check`) when only one domain applies.
 
 Report each row as **OK**, **Needs changes**, **Not verified**, or **Not applicable**. Mechanical verify output belongs in the PR description, not as extra rows.
 
@@ -24,6 +24,7 @@ Report each row as **OK**, **Needs changes**, **Not verified**, or **Not applica
 | Design | `design-review` | UI, copy, layout, states, interaction | `docs/design/design-review.md` |
 | Security | `api-security-review` | API, auth, or secrets surface changed | `docs/backend/api-security-review.md` |
 | Tests | `test-impact-check` / `test-impact-maestro` | Web, API, packages, or mobile UI behavior changed | `docs/getting-started/test-impact.md` |
+| Observability | `observability-impact-check` | Sentry, PostHog, logging, metrics, error boundaries | `docs/getting-started/observability-impact.md` |
 | Docs + native | `change-closeout` | Behavior, scripts, or contracts changed; state native build on mobile repos | `docs/getting-started/change-closeout.md` |
 | Commit (separate) | `prepare-git-commit` | User asks to stage or write a commit message | `docs/getting-started/pull-request-workflow.md` |
 

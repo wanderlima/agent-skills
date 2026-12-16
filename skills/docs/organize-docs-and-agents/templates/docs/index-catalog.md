@@ -12,6 +12,7 @@ _Workflow, verify, closeout, skills._
 
 - [Overview](getting-started/overview.md) — doc layout and first customizations
 - [Agent skills](getting-started/agent-skills.md) — install paths and catalog
+- [Observability impact](getting-started/observability-impact.md) — analytics and logging checklist
 - _(add one line per page)_
 
 ## Product

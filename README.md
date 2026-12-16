@@ -39,6 +39,45 @@ List available skills without installing:
 npx skills add wanderlima/agent-skills -l
 ```
 
+### Recommended install bundles
+
+Curated sets from this repo (project install, run from your app repository):
+
+**Minimal**
+
+```bash
+npx skills add wanderlima/agent-skills --skill create-project-documentation
+npx skills add wanderlima/agent-skills --skill change-closeout
+```
+
+**Standard** (minimal + all closeout-check skills + commit helper)
+
+```bash
+npx skills add wanderlima/agent-skills --skill create-project-documentation
+npx skills add wanderlima/agent-skills --skill change-closeout
+npx skills add wanderlima/agent-skills --skill data-impact-check
+npx skills add wanderlima/agent-skills --skill design-review
+npx skills add wanderlima/agent-skills --skill api-security-review
+npx skills add wanderlima/agent-skills --skill test-impact-check
+npx skills add wanderlima/agent-skills --skill test-impact-maestro
+npx skills add wanderlima/agent-skills --skill observability-impact-check
+npx skills add wanderlima/agent-skills --skill prepare-git-commit
+```
+
+**Full** (standard + design, docs hygiene, verify, architecture)
+
+```bash
+npx skills add wanderlima/agent-skills --skill scaffold-design-guidelines
+npx skills add wanderlima/agent-skills --skill extract-design-guidelines
+npx skills add wanderlima/agent-skills --skill sync-design-guidelines-from-figma
+npx skills add wanderlima/agent-skills --skill extract-architecture
+npx skills add wanderlima/agent-skills --skill organize-docs-and-agents
+npx skills add wanderlima/agent-skills --skill adopt-local-verify
+npx skills add wanderlima/agent-skills --skill install-recommended-skills
+```
+
+Third-party skills belong in your project `docs/getting-started/agent-skills.md`; run **`install-recommended-skills`** to apply only what that catalog documents.
+
 ### Cursor
 
 Install via [skills.sh](https://skills.sh/) — skills land in `.agents/skills/` (project) or `~/.cursor/skills/` (global):
@@ -134,17 +173,19 @@ The former `scaffold-project-docs` skill was renamed to **create-project-documen
 | `api-security-review` | `docs/backend/api-security-review.md` |
 | `test-impact-check` | `docs/getting-started/test-impact.md` (web/API/packages) |
 | `test-impact-maestro` | `docs/getting-started/test-impact.md` + `maestro-flows.md` |
+| `observability-impact-check` | `docs/getting-started/observability-impact.md` |
 
 Run bootstrap skills when pages do not exist yet; step 0 lives on the orchestrator only.
 
 | Skill | Description | Install |
 |-------|-------------|---------|
-| [change-closeout](skills/closeout/change-closeout/) | Closeout orchestrator (1.3.0): invokes check skills; docs, native build, final report | `npx skills add wanderlima/agent-skills --skill change-closeout` |
+| [change-closeout](skills/closeout/change-closeout/) | Closeout orchestrator (1.4.0): invokes check skills; docs, native build, final report | `npx skills add wanderlima/agent-skills --skill change-closeout` |
 | [data-impact-check](skills/closeout/data-impact-check/) | Maps consumers of stored data and migration impact | `npx skills add wanderlima/agent-skills --skill data-impact-check` |
 | [design-review](skills/closeout/design-review/) | Reviews UI, copy, layout, states, and interaction against the design guide | `npx skills add wanderlima/agent-skills --skill design-review` |
 | [api-security-review](skills/closeout/api-security-review/) | Reviews API changes against security controls and docs | `npx skills add wanderlima/agent-skills --skill api-security-review` |
 | [test-impact-check](skills/closeout/test-impact-check/) | Scoped tests for web, API, and packages (Vitest, Jest, Playwright, Cypress) | `npx skills add wanderlima/agent-skills --skill test-impact-check` |
 | [test-impact-maestro](skills/closeout/test-impact-maestro/) | Scoped Maestro flows for mobile UI | `npx skills add wanderlima/agent-skills --skill test-impact-maestro` |
+| [observability-impact-check](skills/closeout/observability-impact-check/) | Logging, analytics, error reporting impact | `npx skills add wanderlima/agent-skills --skill observability-impact-check` |
 
 #### Closeout check mapping
 
@@ -157,6 +198,7 @@ Use this table in `AGENTS.md` or `docs/getting-started/change-closeout.md` in yo
 | Security | `api-security-review` | API, auth, or secrets surface changed | `docs/backend/api-security-review.md` |
 | Tests | `test-impact-check` | Web, API, or package behavior changed | `docs/getting-started/test-impact.md` |
 | Tests | `test-impact-maestro` | Mobile user-visible behavior changed | `docs/getting-started/test-impact.md` |
+| Observability | `observability-impact-check` | Sentry, PostHog, logging, metrics, error boundaries | `docs/getting-started/observability-impact.md` |
 | Docs + native | `change-closeout` | Behavior, scripts, or contracts changed; always state native build on mobile repos | `docs/getting-started/change-closeout.md` |
 | Commit (separate) | `prepare-git-commit` | User asks to stage or write a commit message | `docs/getting-started/pull-request-workflow.md` |
 | PR draft (separate) | `prepare-pull-request` | User wants PR title/body before opening | `docs/getting-started/pull-request-workflow.md` |
@@ -184,12 +226,23 @@ Three complementary paths after scaffold:
 | [extract-design-guidelines](skills/design/extract-design-guidelines/) | Mines theme/UI code and updates `docs/design/` with evidenced tokens and patterns | `npx skills add wanderlima/agent-skills --skill extract-design-guidelines` |
 | [sync-design-guidelines-from-figma](skills/design/sync-design-guidelines-from-figma/) | Records Figma URLs in `docs/design/` and merges Figma-sourced guidelines (MCP optional) | `npx skills add wanderlima/agent-skills --skill sync-design-guidelines-from-figma` |
 
+### Mobile (Expo / React Native)
+
+Generic workflows wired to **your** `docs/` and closeout — not replacements for official Expo or Maestro skills.
+
+| Skill | Description | Install |
+| ----- | ----------- | ------- |
+| [expo-native-build-notice](skills/mobile-expo/expo-native-build-notice/) | Native rebuild evidence for closeout native build row | `npx skills add wanderlima/agent-skills --skill expo-native-build-notice` |
+| [expo-ota-impact](skills/mobile-expo/expo-ota-impact/) | OTA-eligible vs native binary delivery | `npx skills add wanderlima/agent-skills --skill expo-ota-impact` |
+| [expo-config-audit](skills/mobile-expo/expo-config-audit/) | Scan app config / eas.json risks (no secrets) | `npx skills add wanderlima/agent-skills --skill expo-config-audit` |
+
 ### Documentation & Export
 
 | Skill | Description | Install |
 |-------|-------------|---------|
 | [create-project-documentation](skills/docs/create-project-documentation/) | Creates the recommended `docs/` taxonomy (including product, technical, ADR stubs) and closeout rule pages from embedded templates | `npx skills add wanderlima/agent-skills --skill create-project-documentation` |
 | [organize-docs-and-agents](skills/docs/organize-docs-and-agents/) | Catalogs `docs/index.md`, trims `AGENTS.md`, audits `.agents/skills` vs `agent-skills.md` | `npx skills add wanderlima/agent-skills --skill organize-docs-and-agents` |
+| [install-recommended-skills](skills/docs/install-recommended-skills/) | Installs skills listed in project `agent-skills.md` after dry-run confirm | `npx skills add wanderlima/agent-skills --skill install-recommended-skills` |
 | [extract-architecture](skills/docs/extract-architecture/) | Mines repo layout and tooling into `docs/technical/` with evidence | `npx skills add wanderlima/agent-skills --skill extract-architecture` |
 | [write-adr](skills/docs/write-adr/) | Authors numbered ADRs and updates `docs/adr/README.md` | `npx skills add wanderlima/agent-skills --skill write-adr` |
 | [scaffold-design-guidelines](skills/design/scaffold-design-guidelines/) | Creates `docs/design/` index, design-review checklist, and guideline stubs | `npx skills add wanderlima/agent-skills --skill scaffold-design-guidelines` |
@@ -220,13 +273,18 @@ agent-skills/
 │   ├── git/                  # Git & version control
 │   │   ├── prepare-git-commit/
 │   │   └── prepare-pull-request/
-│   ├── closeout/             # Change closeout workflow
-│   │   ├── change-closeout/
+│   ├── closeout/             # Orchestrator + closeout-check skills
+│   │   ├── change-closeout/  # Orchestrator only
 │   │   ├── data-impact-check/
 │   │   ├── design-review/
 │   │   ├── api-security-review/
 │   │   ├── test-impact-check/
-│   │   └── test-impact-maestro/
+│   │   ├── test-impact-maestro/
+│   │   └── observability-impact-check/
+│   ├── mobile-expo/          # Expo/RN doc + closeout helpers
+│   │   ├── expo-native-build-notice/
+│   │   ├── expo-ota-impact/
+│   │   └── expo-config-audit/
 │   ├── design/               # Design documentation
 │   │   ├── scaffold-design-guidelines/
 │   │   ├── extract-design-guidelines/
@@ -234,6 +292,7 @@ agent-skills/
 │   ├── docs/                 # Documentation & export
 │   │   ├── create-project-documentation/
 │   │   ├── organize-docs-and-agents/
+│   │   ├── install-recommended-skills/
 │   │   ├── extract-architecture/
 │   │   ├── write-adr/
 │   │   └── local-md-mermaid-pdf/
@@ -253,8 +312,6 @@ When adding new skills:
 3. Ensure the `name` field in the skill's YAML frontmatter matches the folder name
 4. Place `SKILL.md` and any supporting files in the skill folder
 5. Skills will be discovered automatically by the CLI (no category-level `SKILL.md` files)
-
-**Planned categories:** `mobile-expo/` for React Native and Expo-specific skills will be added in a future release.
 
 ## Development
 

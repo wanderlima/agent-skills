@@ -5,9 +5,10 @@ description: >-
   verify, invokes independent check skills when applicable, handles docs/changelog
   and native build notice, and assembles the final report. Does not execute child
   checklists inline — delegates to data-impact-check, design-review,
-  api-security-review, test-impact-check, and test-impact-maestro. Use for full
+  api-security-review, test-impact-check, test-impact-maestro, and
+  observability-impact-check. Use for full
   closeout; use check skills alone mid-task when only one domain applies.
-version: 1.3.0
+version: 1.4.0
 tags:
   - closeout
   - orchestrator
@@ -53,7 +54,7 @@ It does **not** re-embed child checklists. Load and run the named check skill (o
 
 ## Outputs
 
-- Final report table: Design, Data, Tests, Security, Docs, Native build (per repo format)
+- Final report table: Design, Data, Tests, Security, Observability, Docs, Native build (per repo format)
 - Verify output citation (PR description, not duplicated per row)
 - Aggregated evidence and blockers from invoked check skills
 
@@ -68,19 +69,22 @@ When a row applies, **run or load the check skill** and collect its [Contract](#
 | API trust boundary changed | `api-security-review` | `status`, `evidence[]`, `blockers[]`, controls touched |
 | Web, API, or package test impact | `test-impact-check` | `status`, `evidence[]`, `blockers[]`, commands run |
 | Mobile user-visible behavior | `test-impact-maestro` | `status`, `evidence[]`, `blockers[]`, flows selected |
+| Sentry, PostHog, logging, metrics, error boundaries, release tracking | `observability-impact-check` | `status`, `evidence[]`, `blockers[]`, tools touched |
 
 When both web/API and mobile UI change, invoke **both** test skills and merge into one Tests row (or split per repo table convention).
+
+On Expo/React Native repos, optional helpers (not invocation rows): `expo-native-build-notice`, `expo-ota-impact`, `expo-config-audit` for evidence on the native build row.
 
 ## Steps
 
 0. **Required documentation (orchestrator only).** Confirm rule pages exist:
 
    - Always: `docs/getting-started/change-closeout.md`
-   - Per check: `docs/getting-started/data-impact.md`, `docs/design/design-review.md`, `docs/backend/api-security-review.md`, `docs/getting-started/test-impact.md` (and `docs/getting-started/maestro-flows.md` when Maestro applies)
+   - Per check: `docs/getting-started/data-impact.md`, `docs/design/design-review.md`, `docs/backend/api-security-review.md`, `docs/getting-started/test-impact.md`, `docs/getting-started/observability-impact.md` (and `docs/getting-started/maestro-flows.md` when Maestro applies)
 
    If a path is missing, run `create-project-documentation` and `scaffold-design-guidelines` when design checks may apply, or stop and tell the user which bootstrap skill to run. Report **Needs changes** on Docs with missing paths — never pretend pages exist.
 
-1. **Map the change.** List touched workspaces; mark which invocation rows may apply (data, design, security, tests mobile, tests web/API).
+1. **Map the change.** List touched workspaces; mark which invocation rows may apply (data, design, security, observability, tests mobile, tests web/API).
 
 2. **Mechanical verify.** Run `<VERIFY_FAST>` before push and `<VERIFY_FULL>` before merge-ready per [what local verify covers](docs/getting-started/change-closeout.md#what-local-verify-covers). Format changed files. Cite verify output once in the PR description — not as separate closeout rows.
 
@@ -88,7 +92,7 @@ When both web/API and mobile UI change, invoke **both** test skills and merge in
 
 4. **Docs (orchestrator-owned).** Follow [documentation impact](docs/getting-started/change-closeout.md#documentation-impact): changelog fragment, feature pages, catalogs, index updates when pages are added. Set the Docs row from this work.
 
-5. **Native build (orchestrator-owned).** Follow [native build notice](docs/getting-started/change-closeout.md#native-build-notice). State **Native build required** or **No native build needed** on mobile repos.
+5. **Native build (orchestrator-owned).** Follow [native build notice](docs/getting-started/change-closeout.md#native-build-notice). State **Native build required** or **No native build needed** on mobile repos. On Expo repos, use `expo-native-build-notice` / `expo-ota-impact` for evidence if helpful.
 
 6. **Final report.** Sync with default branch before ready ([merge conflicts](docs/getting-started/merge-conflicts.md), [pull request workflow](docs/getting-started/pull-request-workflow.md)). Assemble the [report format](docs/getting-started/change-closeout.md#report-format) table from child outputs plus Docs and Native build rows. Every non-**OK** status must state what clears it.
 
@@ -130,4 +134,4 @@ Optional skill-specific fields (consumer table, flows list, etc.) feed into `evi
 
 ## Related skills
 
-Independent **closeout-check** skills: `data-impact-check`, `design-review`, `api-security-review`, `test-impact-check`, `test-impact-maestro`. Callable mid-task without full closeout.
+Independent **closeout-check** skills: `data-impact-check`, `design-review`, `api-security-review`, `test-impact-check`, `test-impact-maestro`, `observability-impact-check`. Callable mid-task without full closeout.

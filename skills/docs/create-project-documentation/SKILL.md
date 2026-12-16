@@ -97,6 +97,7 @@ Always (all profiles):
 - `docs/getting-started/merge-conflicts.md`
 - `docs/getting-started/data-impact.md`
 - `docs/getting-started/test-impact.md`
+- `docs/getting-started/observability-impact.md`
 - `docs/product/product-invariants.md`
 - `docs/product/features.md`
 - `docs/technical/architecture.md`
@@ -111,6 +112,7 @@ Always (all profiles):
 When profile includes `mobile`:
 
 - `docs/getting-started/maestro-flows.md`
+- `docs/getting-started/ota.md`
 
 Optional stub (create when `web+api` or `mobile` and missing):
 

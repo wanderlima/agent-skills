@@ -11,6 +11,7 @@ American English. **Catalog** — short blurbs and links only; keep full content
 - [Change closeout](getting-started/change-closeout.md)
 - [Data impact](getting-started/data-impact.md)
 - [Test impact](getting-started/test-impact.md)
+- [Observability impact](getting-started/observability-impact.md)
 - [Merge conflicts](getting-started/merge-conflicts.md)
 
 ## Product

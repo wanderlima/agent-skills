@@ -62,6 +62,13 @@ After [change closeout](change-closeout.md) docs exist, install at minimum:
 | `extract-architecture` | Technical docs need content from the codebase |
 | `write-adr` | Record a significant architecture decision |
 | `organize-docs-and-agents` | Catalog `docs/index.md`, trim AGENTS, audit `.agents/skills` |
+| `install-recommended-skills` | Install skills listed in this file after dry-run approval |
+| `observability-impact-check` | Logging, analytics, or error reporting changed |
+| `expo-native-build-notice` | Expo native rebuild evidence (mobile) |
+| `expo-ota-impact` | OTA vs native delivery (mobile) |
+| `expo-config-audit` | Expo config / eas.json risk scan (mobile) |
+
+Run `install-recommended-skills` to apply the `npx skills add` commands documented in the tables below.
 
 Rule pages live under `docs/`; skills read those paths in **your** repo, not copies inside the skill package.
 

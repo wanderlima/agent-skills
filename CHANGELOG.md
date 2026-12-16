@@ -28,6 +28,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`change-closeout`** (1.2.0) — test routing: `test-impact-check` for web/API/packages; `test-impact-maestro` for mobile UI
 - **`change-closeout`** (1.3.0) — orchestrator-only: doc bootstrap step 0 only here; invokes closeout-check skills via Invocation table; owns docs/native rows
 - Closeout-check skills — **Contract** (status, evidence, blockers); standalone or orchestrator-invoked; slim missing-doc handling (no inline scaffold)
+- **`change-closeout`** (1.4.0) — `observability-impact-check` in Invocation table; template `docs/getting-started/observability-impact.md`
+- **`mobile-expo/`** — `expo-native-build-notice`, `expo-ota-impact`, `expo-config-audit`
+- **`install-recommended-skills`** — dry-run installs from project `agent-skills.md`
+- README **Recommended install bundles** (minimal / standard / full)
 - `prepare-git-commit` — aligned with project commit-standard doc links, generated-artifact staging guardrails, and intent-focused commit body rules (still never runs `git commit` or `git push`)
 - `docs/skill-anatomy.md` — documents `closeout/`, `design/`, and doc bootstrap skills
 - `README.md` — bootstrap-before-closeout order and missing-doc → scaffold mapping
@@ -46,7 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Note
 
-This reorganization is fully compatible with [skills.sh](https://skills.sh/) CLI discovery (tested with `npx skills add . -l`). Future releases will add a `mobile-expo/` category for React Native and Expo workflows.
+This reorganization is fully compatible with [skills.sh](https://skills.sh/) CLI discovery (tested with `npx skills add . -l`). `mobile-expo/` category ships Expo/React Native workflow skills wired to project docs.
 
 ## [0.4.0] - 2026-06-22 (Previously Unreleased)
 

@@ -3,7 +3,7 @@
 What to do before a task that edits code, config, or documented behavior is reported as done.
 
 - Skill **`change-closeout`** is the **orchestrator**: doc path bootstrap, verify, invokes check skills, docs/changelog, native build, final report.
-- Check skills (`data-impact-check`, `design-review`, `api-security-review`, `test-impact-check`, `test-impact-maestro`) are **independent** — run mid-task or when the orchestrator invokes them. Each executes one rule page in this repo; they do not replace the full workflow.
+- Check skills (`data-impact-check`, `design-review`, `api-security-review`, `test-impact-check`, `test-impact-maestro`, `observability-impact-check`) are **independent** — run mid-task or when the orchestrator invokes them. Each executes one rule page in this repo; they do not replace the full workflow.
 
 Install from [wanderlima/agent-skills](https://github.com/wanderlima/agent-skills).
 
@@ -35,6 +35,7 @@ Author rules:
 | Design | UI, copy, layout, states, interaction | [Design review](../design/design-review.md) | `design-review` |
 | Security | API trust boundary changed | [API security review](../backend/api-security-review.md) | `api-security-review` |
 | Tests | User-visible or test-covered behavior changed | [Test impact](test-impact.md) | `test-impact-check` (web/API/packages); `test-impact-maestro` (mobile UI) |
+| Observability | Analytics, logging, error reporting, release tracking | [Observability impact](observability-impact.md) | `observability-impact-check` |
 | Docs | Behavior, scripts, or contracts changed | [Documentation impact](#documentation-impact) | `change-closeout` |
 | Native build | Stated when the repo ships a mobile app | [Native build notice](#native-build-notice) | `change-closeout` |
 
@@ -51,6 +52,7 @@ Report each check as **OK**, **Needs changes**, **Not verified**, or **Not appli
 | Tests | | |
 | Docs | | |
 | Security | | |
+| Observability | | |
 | Native build | | |
 
 Mention `<VERIFY_FULL>` (or failures) once in the PR description.
