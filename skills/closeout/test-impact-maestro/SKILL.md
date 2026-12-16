@@ -47,7 +47,7 @@ For general Maestro syntax, selectors, and pitfalls, use a Maestro-focused skill
 
 ## Steps
 
-0. **Rule pages present.** If `docs/getting-started/test-impact.md` is missing, run `scaffold-project-docs`. When mobile Maestro applies and `docs/getting-started/maestro-flows.md` is missing, run `scaffold-project-docs` with a mobile profile, or tell the user to scaffold first.
+0. **Rule pages present.** If `docs/getting-started/test-impact.md` is missing, run `create-project-documentation`. When mobile Maestro applies and `docs/getting-started/maestro-flows.md` is missing, run `create-project-documentation` with a mobile profile, or tell the user to scaffold first.
 
 1. Select flows from the task context. Search `apps/mobile/.maestro/` (for example `rg "<visible text or testID>" apps/mobile/.maestro`) and the catalog.
 2. Update or create flows, and add new ones to the catalog in `maestro-flows.md`, following `docs/getting-started/test-impact.md`.

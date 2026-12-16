@@ -13,8 +13,10 @@ This documentation set supports Lima Labs change closeout and agent skills from 
 
 | Folder | Purpose |
 | ------ | ------- |
-| `getting-started/` | Workflow, verify, closeout, tests |
+| `getting-started/` | Workflow, verify, closeout, tests, agent skills |
+| `product/` | Invariants and feature index |
+| `technical/` | Architecture and engineering conventions |
+| `adr/` | Architecture decision records |
 | `design/` | UI guidelines and design review (scaffold with `scaffold-design-guidelines`) |
 | `backend/` | API security and contracts |
-| `product/` | Invariants every change must respect |
 | `reference/` | Changelog fragments and shared reference |

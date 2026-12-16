@@ -98,17 +98,23 @@ Skills are organized by category for easier discovery and maintenance.
 |-------|-------------|---------|
 | [prepare-git-commit](skills/git/prepare-git-commit/) | Stages related changes, writes `.git/COMMIT_EDITMSG`, and hands off to the user for local `git commit` (hooks run on their machine) | `npx skills add wanderlima/agent-skills --skill prepare-git-commit` |
 
-### Bootstrap docs (before closeout)
+### Create project documentation
 
-Greenfield repositories need the `docs/` pages closeout skills reference. Scaffold them once, customize placeholders (`<VERIFY_FAST>`, API paths), then install closeout skills.
+Use this skill to bootstrap a Lima Labs `docs/` tree (getting-started, product, technical, ADRs, backend stubs, changelog layout) and optionally root `AGENTS.md` — not only closeout minimums.
+
+```bash
+npx skills add wanderlima/agent-skills --skill create-project-documentation
+```
 
 | Step | Skill | Install |
 | ---- | ----- | ------- |
-| 1 | [scaffold-project-docs](skills/docs/scaffold-project-docs/) | `npx skills add wanderlima/agent-skills --skill scaffold-project-docs` |
+| 1 | [create-project-documentation](skills/docs/create-project-documentation/) | `npx skills add wanderlima/agent-skills --skill create-project-documentation` |
 | 2 (when UI) | [scaffold-design-guidelines](skills/design/scaffold-design-guidelines/) | `npx skills add wanderlima/agent-skills --skill scaffold-design-guidelines` |
 | 3 | Closeout skills below | e.g. `--skill change-closeout` |
 
-Order: **scaffold-project-docs** → **scaffold-design-guidelines** (if the product has UI) → feature work → **change-closeout**. Closeout skills step 0 checks for missing paths and points here instead of failing silently.
+Order: **create-project-documentation** → **scaffold-design-guidelines** (if the product has UI) → feature work → **change-closeout**. Closeout skills step 0 checks for missing paths and points here instead of failing silently.
+
+The former `scaffold-project-docs` skill was renamed to **create-project-documentation**; use the command above (no separate scaffold skill).
 
 ### Change closeout (Lima Labs)
 
@@ -137,16 +143,16 @@ Use this table in `AGENTS.md` or `docs/getting-started/change-closeout.md` in yo
 
 Mechanical `verify` / `verify:fast` output belongs in the PR description, not as rows in the closeout table.
 
-| Missing rule doc | Scaffold skill |
-| ---------------- | -------------- |
-| `docs/getting-started/*`, `docs/backend/*`, changelog layout | `scaffold-project-docs` |
+| Missing rule doc | Skill |
+| ---------------- | ----- |
+| `docs/getting-started/*`, `docs/backend/*`, changelog layout | `create-project-documentation` |
 | `docs/design/*` | `scaffold-design-guidelines` |
 
 ### Documentation & Export
 
 | Skill | Description | Install |
 |-------|-------------|---------|
-| [scaffold-project-docs](skills/docs/scaffold-project-docs/) | Creates Lima Labs `docs/` taxonomy and closeout rule pages from embedded templates | `npx skills add wanderlima/agent-skills --skill scaffold-project-docs` |
+| [create-project-documentation](skills/docs/create-project-documentation/) | Creates Lima Labs `docs/` taxonomy (including product, technical, ADR stubs) and closeout rule pages from embedded templates | `npx skills add wanderlima/agent-skills --skill create-project-documentation` |
 | [scaffold-design-guidelines](skills/design/scaffold-design-guidelines/) | Creates `docs/design/` index, design-review checklist, and guideline stubs | `npx skills add wanderlima/agent-skills --skill scaffold-design-guidelines` |
 | [local-md-mermaid-pdf](skills/docs/local-md-mermaid-pdf/) | Converts Markdown with Mermaid charts to PDF using local tools (`mmdc`, `md-to-pdf`) | `npx skills add wanderlima/agent-skills --skill local-md-mermaid-pdf` |
 
@@ -178,7 +184,7 @@ agent-skills/
 │   ├── design/               # Design doc bootstrap
 │   │   └── scaffold-design-guidelines/
 │   └── docs/                 # Documentation & export
-│       ├── scaffold-project-docs/
+│       ├── create-project-documentation/
 │       └── local-md-mermaid-pdf/
 │           └── SKILL.md
 ├── CHANGELOG.md

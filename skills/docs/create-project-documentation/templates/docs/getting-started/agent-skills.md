@@ -1,0 +1,56 @@
+# Agent skills
+
+How agents and humans install skills for this repository.
+
+## Public skills (wanderlima/agent-skills)
+
+Install from [skills.sh](https://skills.sh/) into the project or globally:
+
+```bash
+npx skills add wanderlima/agent-skills --skill create-project-documentation
+npx skills add wanderlima/agent-skills --skill change-closeout
+```
+
+List available skills without installing:
+
+```bash
+npx skills add wanderlima/agent-skills -l
+```
+
+Cursor example (global):
+
+```bash
+npx skills add wanderlima/agent-skills -a cursor -g
+```
+
+See [wanderlima/agent-skills](https://github.com/wanderlima/agent-skills) for the full catalog (closeout, git, session, design bootstrap, and export skills).
+
+## Private organization skills
+
+When your team maintains a private skills repository:
+
+1. **Prefer the same CLI** — `npx skills add <ORG>/<REPO> --skill <name>` with credentials or SSH access the developer already uses for that org.
+2. **Do not paste secrets** — API keys and tokens belong in local credential helpers, not in `docs/` or chat.
+3. **Document the source here** — replace `<PRIVATE_SKILLS_REPO>` below with your org repo name and list skills agents should install for *this* product.
+
+| Skill | Source | Install |
+| ----- | ------ | ------- |
+| _(example)_ | `<PRIVATE_SKILLS_REPO>` | `npx skills add <PRIVATE_SKILLS_REPO> --skill example` |
+
+## Skills this repo expects
+
+After [change closeout](change-closeout.md) docs exist, install at minimum:
+
+| Skill | When |
+| ----- | ---- |
+| `change-closeout` | Before reporting a coding task done or opening a PR |
+| `create-project-documentation` | Greenfield repo or missing `docs/` rule pages |
+| `scaffold-design-guidelines` | User-visible UI and empty `docs/design/` |
+| `prepare-git-commit` | User asks to stage or write a commit message |
+
+Rule pages live under `docs/`; skills read those paths in **your** repo, not copies inside the skill package.
+
+## Related
+
+- [Overview](overview.md)
+- [Change closeout](change-closeout.md)

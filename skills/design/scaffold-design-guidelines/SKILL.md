@@ -4,7 +4,7 @@ description: >-
   Creates generic design documentation under docs/design/ so design-review and
   change-closeout can cite real pages: index, design-review checklist, and
   guideline stubs for componentization, tokens, and accessibility. Use after
-  scaffold-project-docs on greenfield repos, when design-review reports missing
+  create-project-documentation on greenfield repos, when design-review reports missing
   paths, or when adding UI to a repo without design docs.
 version: 1.0.0
 tags:
@@ -22,7 +22,7 @@ tools:
 
 Copies generic templates from `templates/docs/design/` into the target repository. Content is adapted from public Lima Labs patterns only — no product names, mascots, or private routes.
 
-Run after `scaffold-project-docs` when the project has user-visible UI (web, admin, or mobile).
+Run after `create-project-documentation` when the project has user-visible UI (web, admin, or mobile).
 
 ## When to Use
 

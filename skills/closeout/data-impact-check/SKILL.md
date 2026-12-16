@@ -42,7 +42,7 @@ Runs the rules in `docs/getting-started/data-impact.md` (surfaces to check and m
 
 ## Steps
 
-0. **Rule page present.** If `docs/getting-started/data-impact.md` is missing, run `scaffold-project-docs`, or tell the user to run it first. Do not skip the consumer walk.
+0. **Rule page present.** If `docs/getting-started/data-impact.md` is missing, run `create-project-documentation`, or tell the user to run it first. Do not skip the consumer walk.
 
 1. Name each table, column, sidecar file, or payload field that is read or written.
 2. Walk every surface in [surfaces to check](docs/getting-started/data-impact.md#surfaces-to-check).

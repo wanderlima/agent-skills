@@ -43,7 +43,7 @@ Runs the review in `docs/backend/api-security-review.md`. That page and `docs/ba
 
 ## Steps
 
-0. **Rule pages present.** If `docs/backend/api-security.md` or `docs/backend/api-security-review.md` is missing, run `scaffold-project-docs`, or tell the user to run it first.
+0. **Rule pages present.** If `docs/backend/api-security.md` or `docs/backend/api-security-review.md` is missing, run `create-project-documentation`, or tell the user to run it first.
 
 1. Read `docs/backend/api-security.md` before editing.
 2. Check each control in [check each control on every touched route](docs/backend/api-security-review.md#check-each-control-on-every-touched-route) on every touched route.
