@@ -7,7 +7,7 @@ description: >-
   states native build impact, and writes the final status report. Use when closing
   a task, before opening or updating a PR, or when the user asks for closeout,
   final checks, or a status report.
-version: 1.1.0
+version: 1.2.0
 tags:
   - closeout
   - review
@@ -57,7 +57,7 @@ Runs the closeout described in `docs/getting-started/change-closeout.md` in the 
 
 1. **Map the change.** List touched workspaces and classify: mobile UI or copy, stored data, API route, native layer, docs only.
 2. **Mechanical checks.** Run the repo’s fast verify before every push and full verify before the PR is merge-ready (see [what local verify covers](docs/getting-started/change-closeout.md#what-local-verify-covers)). Format changed files per project convention (for example Prettier). Paste verify output in the PR description; do not list each mechanical check as a closeout row.
-3. **Specialized checks that apply.** Stored data: `data-impact-check`. Mobile user-visible behavior: `test-impact-maestro`. UI, copy, layout, states, or interaction: `design-review`. Changes under `apps/api` (or the repo’s API package): `api-security-review`.
+3. **Specialized checks that apply.** Stored data: `data-impact-check`. **Tests:** mobile user-visible behavior → `test-impact-maestro`; web, API, admin, or shared `packages/*` test impact → `test-impact-check` (run both when a change spans surfaces). UI, copy, layout, states, or interaction: `design-review`. Changes under the repo’s API package (for example `apps/api`): `api-security-review`.
 4. **Docs.** Follow [documentation impact](docs/getting-started/change-closeout.md#documentation-impact): changelog fragment, feature area pages, flow catalogs, and index updates only when a page is added.
 5. **Native build.** Follow the [native build notice](docs/getting-started/change-closeout.md#native-build-notice) when the repo ships a native mobile app. State **Native build required** or **No native build needed**.
 6. **Sync and report.** Merge the default branch before marking the PR ready ([merge conflicts](docs/getting-started/merge-conflicts.md), [pull request workflow](docs/getting-started/pull-request-workflow.md)), then report with the [report format](docs/getting-started/change-closeout.md#report-format).

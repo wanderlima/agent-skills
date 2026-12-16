@@ -21,7 +21,7 @@ Install skill `change-closeout` from [wanderlima/agent-skills](https://github.co
 | Data | `data-impact-check` | Reads or writes stored data | `docs/getting-started/data-impact.md` |
 | Design | `design-review` | UI, copy, layout, states, interaction | `docs/design/design-review.md` |
 | Security | `api-security-review` | API, auth, or secrets surface changed | `docs/backend/api-security-review.md` |
-| Tests | `test-impact-maestro` | Mobile user-visible behavior changed | `docs/getting-started/test-impact.md` |
+| Tests | `test-impact-check` / `test-impact-maestro` | Web, API, packages, or mobile UI behavior changed | `docs/getting-started/test-impact.md` |
 | Docs + native | `change-closeout` | Behavior, scripts, or contracts changed; state native build on mobile repos | `docs/getting-started/change-closeout.md` |
 | Commit (separate) | `prepare-git-commit` | User asks to stage or write a commit message | `docs/getting-started/pull-request-workflow.md` |
 

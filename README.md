@@ -99,6 +99,7 @@ Skills are organized by category for easier discovery and maintenance.
 | Skill | Description | Install |
 |-------|-------------|---------|
 | [prepare-git-commit](skills/git/prepare-git-commit/) | Stages related changes, writes `.git/COMMIT_EDITMSG`, and hands off to the user for local `git commit` (hooks run on their machine) | `npx skills add wanderlima/agent-skills --skill prepare-git-commit` |
+| [prepare-pull-request](skills/git/prepare-pull-request/) | Sync guidance, verify output, and PR title/body markdown with closeout table (does not open PR unless asked) | `npx skills add wanderlima/agent-skills --skill prepare-pull-request` |
 
 ### Create project documentation
 
@@ -129,7 +130,8 @@ Skills for the review half of [change closeout](https://github.com/wanderlima/ag
 | [data-impact-check](skills/closeout/data-impact-check/) | Maps consumers of stored data and migration impact | `npx skills add wanderlima/agent-skills --skill data-impact-check` |
 | [design-review](skills/closeout/design-review/) | Reviews UI, copy, layout, states, and interaction against the design guide | `npx skills add wanderlima/agent-skills --skill design-review` |
 | [api-security-review](skills/closeout/api-security-review/) | Reviews API changes against security controls and docs | `npx skills add wanderlima/agent-skills --skill api-security-review` |
-| [test-impact-maestro](skills/closeout/test-impact-maestro/) | Selects and runs scoped Maestro flows plus unit/API test impact | `npx skills add wanderlima/agent-skills --skill test-impact-maestro` |
+| [test-impact-check](skills/closeout/test-impact-check/) | Scoped tests for web, API, and packages (Vitest, Jest, Playwright, Cypress) | `npx skills add wanderlima/agent-skills --skill test-impact-check` |
+| [test-impact-maestro](skills/closeout/test-impact-maestro/) | Scoped Maestro flows for mobile UI | `npx skills add wanderlima/agent-skills --skill test-impact-maestro` |
 
 #### Closeout check mapping
 
@@ -140,9 +142,11 @@ Use this table in `AGENTS.md` or `docs/getting-started/change-closeout.md` in yo
 | Data | `data-impact-check` | Reads or writes stored data | `docs/getting-started/data-impact.md` |
 | Design | `design-review` | UI, copy, layout, states, interaction | `docs/design/design-review.md` |
 | Security | `api-security-review` | API, auth, or secrets surface changed | `docs/backend/api-security-review.md` |
+| Tests | `test-impact-check` | Web, API, or package behavior changed | `docs/getting-started/test-impact.md` |
 | Tests | `test-impact-maestro` | Mobile user-visible behavior changed | `docs/getting-started/test-impact.md` |
 | Docs + native | `change-closeout` | Behavior, scripts, or contracts changed; always state native build on mobile repos | `docs/getting-started/change-closeout.md` |
 | Commit (separate) | `prepare-git-commit` | User asks to stage or write a commit message | `docs/getting-started/pull-request-workflow.md` |
+| PR draft (separate) | `prepare-pull-request` | User wants PR title/body before opening | `docs/getting-started/pull-request-workflow.md` |
 
 Mechanical `verify` / `verify:fast` output belongs in the PR description, not as rows in the closeout table.
 
@@ -164,8 +168,16 @@ Mechanical `verify` / `verify:fast` output belongs in the PR description, not as
 | Skill | Description | Install |
 |-------|-------------|---------|
 | [create-project-documentation](skills/docs/create-project-documentation/) | Creates the recommended `docs/` taxonomy (including product, technical, ADR stubs) and closeout rule pages from embedded templates | `npx skills add wanderlima/agent-skills --skill create-project-documentation` |
+| [extract-architecture](skills/docs/extract-architecture/) | Mines repo layout and tooling into `docs/technical/` with evidence | `npx skills add wanderlima/agent-skills --skill extract-architecture` |
+| [write-adr](skills/docs/write-adr/) | Authors numbered ADRs and updates `docs/adr/README.md` | `npx skills add wanderlima/agent-skills --skill write-adr` |
 | [scaffold-design-guidelines](skills/design/scaffold-design-guidelines/) | Creates `docs/design/` index, design-review checklist, and guideline stubs | `npx skills add wanderlima/agent-skills --skill scaffold-design-guidelines` |
 | [local-md-mermaid-pdf](skills/docs/local-md-mermaid-pdf/) | Converts Markdown with Mermaid charts to PDF using local tools (`mmdc`, `md-to-pdf`) | `npx skills add wanderlima/agent-skills --skill local-md-mermaid-pdf` |
+
+### Tooling
+
+| Skill | Description | Install |
+| ----- | ----------- | ------- |
+| [adopt-local-verify](skills/tooling/adopt-local-verify/) | Adds or adapts `verify` / `verify:fast` and documents them for closeout | `npx skills add wanderlima/agent-skills --skill adopt-local-verify` |
 
 ## Repository structure
 
@@ -184,21 +196,25 @@ agent-skills/
 │   │   └── session-handoff/
 │   │       └── SKILL.md
 │   ├── git/                  # Git & version control
-│   │   └── prepare-git-commit/
-│   │       └── SKILL.md
+│   │   ├── prepare-git-commit/
+│   │   └── prepare-pull-request/
 │   ├── closeout/             # Change closeout workflow
 │   │   ├── change-closeout/
 │   │   ├── data-impact-check/
 │   │   ├── design-review/
 │   │   ├── api-security-review/
+│   │   ├── test-impact-check/
 │   │   └── test-impact-maestro/
 │   ├── design/               # Design documentation
 │   │   ├── scaffold-design-guidelines/
 │   │   └── extract-design-guidelines/
-│   └── docs/                 # Documentation & export
-│       ├── create-project-documentation/
-│       └── local-md-mermaid-pdf/
-│           └── SKILL.md
+│   ├── docs/                 # Documentation & export
+│   │   ├── create-project-documentation/
+│   │   ├── extract-architecture/
+│   │   ├── write-adr/
+│   │   └── local-md-mermaid-pdf/
+│   └── tooling/              # Repo tooling adoption
+│       └── adopt-local-verify/
 ├── CHANGELOG.md
 ├── LICENSE
 └── README.md

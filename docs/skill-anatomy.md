@@ -43,10 +43,11 @@ The [skills.sh](https://skills.sh/) CLI discovers skills up to 3 levels deep:
 ### Current categories
 
 - `session/` — Session management and continuity (handoffs, file tracking)
-- `git/` — Git and version control workflows (staging, commits)
+- `git/` — Git and version control workflows (staging, commits, PR drafts)
 - `closeout/` — Change closeout and review checklists (data, design, security, tests)
 - `design/` — Design documentation bootstrap (`scaffold-design-guidelines`) and code-backed extraction (`extract-design-guidelines`)
-- `docs/` — Documentation scaffolding, generation, and export (Markdown, PDF)
+- `docs/` — Documentation scaffolding, extraction, ADRs, and export (Markdown, PDF)
+- `tooling/` — Adopt scripts and conventions in existing repos (for example local verify)
 
 When adding a new category, use a clear, descriptive name in lowercase kebab-case.
 

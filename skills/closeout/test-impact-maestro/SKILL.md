@@ -2,9 +2,9 @@
 name: test-impact-maestro
 description: >-
   Selects, updates, creates, and runs only the Maestro flows affected by a mobile
-  change, and covers unit and API test impact. Use when a task adds, changes, or
-  fixes mobile user-visible behavior, copy, navigation, selectors, or
-  accessibility names.
+  change. Use when a task adds, changes, or fixes mobile user-visible behavior,
+  copy, navigation, selectors, or accessibility names. For web, API, and package
+  tests use test-impact-check instead.
 version: 1.1.0
 tags:
   - closeout
@@ -32,7 +32,7 @@ For general Maestro syntax, selectors, and pitfalls, use a Maestro-focused skill
 
 ### Do not use when
 
-- The change is API-only or admin-only with no mobile UI effect (report Maestro as **Not applicable** and still cover unit and API tests)
+- The change is API-only or admin-only with no mobile UI effect (report Maestro as **Not applicable**; run `test-impact-check` for unit/API tests)
 
 ## Inputs
 
@@ -52,7 +52,7 @@ For general Maestro syntax, selectors, and pitfalls, use a Maestro-focused skill
 1. Select flows from the task context. Search `apps/mobile/.maestro/` (for example `rg "<visible text or testID>" apps/mobile/.maestro`) and the catalog.
 2. Update or create flows, and add new ones to the catalog in `maestro-flows.md`, following `docs/getting-started/test-impact.md`.
 3. Run only the selected files from the mobile app root, or report **Not verified** with the scoped command from the catalog.
-4. Add or update unit and API tests for changed logic and routes (CI runs them).
+4. For unit/API/package tests on the same task, run `test-impact-check` (this skill focuses on Maestro E2E).
 
 ## Rationalization Traps
 

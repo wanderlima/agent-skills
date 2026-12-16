@@ -29,7 +29,7 @@ Author rules:
 | Data | Reads or writes stored data | [Data impact](data-impact.md) | `data-impact-check` |
 | Design | UI, copy, layout, states, interaction | [Design review](../design/design-review.md) | `design-review` |
 | Security | API trust boundary changed | [API security review](../backend/api-security-review.md) | `api-security-review` |
-| Tests | User-visible behavior changed | [Test impact](test-impact.md) | `test-impact-maestro` |
+| Tests | User-visible or test-covered behavior changed | [Test impact](test-impact.md) | `test-impact-check` (web/API/packages); `test-impact-maestro` (mobile UI) |
 | Docs | Behavior, scripts, or contracts changed | [Documentation impact](#documentation-impact) | `change-closeout` |
 | Native build | Stated when the repo ships a mobile app | [Native build notice](#native-build-notice) | `change-closeout` |
 

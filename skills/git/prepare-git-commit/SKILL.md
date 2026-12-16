@@ -33,6 +33,7 @@ Stages files for one logical change and writes a commit message to `.git/COMMIT_
 - The user explicitly asks to run `git commit` or `git push`
 - The user wants amend, squash, or rebase unless explicitly requested
 - Only documentation or review is needed (no staging or message)
+- The user wants PR title/body markdown (`prepare-pull-request`)
 
 ## Inputs
 

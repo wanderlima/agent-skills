@@ -12,12 +12,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Change closeout** skills under `skills/closeout/`: `change-closeout`, `data-impact-check`, `design-review`, `api-security-review`, `test-impact-maestro`
 - **Bootstrap** skills: `create-project-documentation` (`skills/docs/create-project-documentation/`) and `scaffold-design-guidelines` (`skills/design/scaffold-design-guidelines/`) with generic embedded templates for greenfield `docs/` trees
 - **`extract-design-guidelines`** (`skills/design/extract-design-guidelines/`) — discovers tokens and UI patterns in the target repo and writes evidence-backed `docs/design/` pages (complements scaffold stubs)
+- **`test-impact-check`** — web, API, and package scoped tests (complements `test-impact-maestro` for mobile Maestro)
+- **`prepare-pull-request`** — PR title/body markdown with verify and closeout table (does not open PR unless asked)
+- **`extract-architecture`** — evidence-backed `docs/technical/` from monorepo layout and tooling
+- **`adopt-local-verify`** (`skills/tooling/adopt-local-verify/`) — `verify` / `verify:fast` adoption and `commands.md` updates
+- **`write-adr`** — guided ADR authoring and `docs/adr/README.md` index updates
 - `README.md` — full skill catalog, closeout check mapping table, and install commands for closeout skills
 
 ### Changed
 
 - Renamed **`scaffold-project-docs`** → **`create-project-documentation`** — broader doc templates (product features index, technical stubs, ADR layout, agent-skills page, optional `AGENTS.md`); install with `--skill create-project-documentation`
 - Closeout skills (1.1.0) — step 0: when required `docs/` rule paths are missing, run `create-project-documentation` / `scaffold-design-guidelines` or tell the user; do not fail silently
+- **`change-closeout`** (1.2.0) — test routing: `test-impact-check` for web/API/packages; `test-impact-maestro` for mobile UI
 - `prepare-git-commit` — aligned with project commit-standard doc links, generated-artifact staging guardrails, and intent-focused commit body rules (still never runs `git commit` or `git push`)
 - `docs/skill-anatomy.md` — documents `closeout/`, `design/`, and doc bootstrap skills
 - `README.md` — bootstrap-before-closeout order and missing-doc → scaffold mapping

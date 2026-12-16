@@ -1,12 +1,17 @@
 # Test impact
 
-When a task changes user-visible behavior, select the smallest automated checks that prove the change. Skill `test-impact-maestro` covers mobile Maestro flows when `<MOBILE_PACKAGE>` exists. Part of [change closeout](change-closeout.md).
+When a task changes user-visible behavior, select the smallest automated checks that prove the change. Part of [change closeout](change-closeout.md).
 
-## Web and API
+| Surface | Skill |
+| ------- | ----- |
+| Web, API, shared packages (Vitest, Jest, Playwright, Cypress) | `test-impact-check` |
+| Mobile Maestro E2E when `<MOBILE_PACKAGE>` exists | `test-impact-maestro` |
+
+## Web, API, and packages
 
 - Add or update unit tests for changed logic.
 - Add or update API or integration tests for changed routes.
-- Run the scoped test command for touched packages when the repo documents one.
+- Run the scoped test command for touched packages when the repo documents one (see `test-impact-check`).
 
 ## Mobile (Maestro)
 

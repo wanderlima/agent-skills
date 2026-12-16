@@ -47,6 +47,11 @@ After [change closeout](change-closeout.md) docs exist, install at minimum:
 | `create-project-documentation` | Greenfield repo or missing `docs/` rule pages |
 | `scaffold-design-guidelines` | User-visible UI and empty `docs/design/` |
 | `prepare-git-commit` | User asks to stage or write a commit message |
+| `prepare-pull-request` | User wants PR title/body before opening |
+| `test-impact-check` | Web, API, or package test impact |
+| `adopt-local-verify` | Repo lacks `verify` scripts or command placeholders |
+| `extract-architecture` | Technical docs need content from the codebase |
+| `write-adr` | Record a significant architecture decision |
 
 Rule pages live under `docs/`; skills read those paths in **your** repo, not copies inside the skill package.
 
