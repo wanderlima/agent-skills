@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`analyze-before-implement`** (`skills/engineering/analyze-before-implement/`) — full and lite pre-implementation task analysis with YES/NO readiness gate and post-approval execution rules (ported from [wanderlima/ai-agents](https://github.com/wanderlima/ai-agents) `task-workflow`)
+- **`generate-test-scenarios`** (`skills/qa/generate-test-scenarios/`) — prioritized manual test plans (P0/P1/P2) with bundled `templates/test-plan-template.md` (ported from ai-agents `qa/test-scenarios`)
+
 ## [1.0.0] - 2026-12-16
 
 ### Added
