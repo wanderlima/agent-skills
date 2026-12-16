@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Lima Labs **change closeout** skills under `skills/closeout/`: `change-closeout`, `data-impact-check`, `design-review`, `api-security-review`, `test-impact-maestro`
+- `README.md` — full skill catalog, closeout check mapping table, and install commands for closeout skills
+
+### Changed
+
+- `prepare-git-commit` — aligned with Lima Labs commit standard doc links, generated-artifact staging guardrails, and intent-focused commit body rules (still never runs `git commit` or `git push`)
+- `docs/skill-anatomy.md` — documents `closeout/` category
+
 ## [0.5.0] - 2026-10-19
 
 ### Changed

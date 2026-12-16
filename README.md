@@ -19,6 +19,7 @@ Install a specific skill:
 
 ```bash
 npx skills add wanderlima/agent-skills --skill prepare-git-commit
+npx skills add wanderlima/agent-skills --skill change-closeout
 npx skills add wanderlima/agent-skills --skill local-md-mermaid-pdf
 npx skills add wanderlima/agent-skills --skill session-handoff
 npx skills add wanderlima/agent-skills --skill list-session-files
@@ -97,6 +98,33 @@ Skills are organized by category for easier discovery and maintenance.
 |-------|-------------|---------|
 | [prepare-git-commit](skills/git/prepare-git-commit/) | Stages related changes, writes `.git/COMMIT_EDITMSG`, and hands off to the user for local `git commit` (hooks run on their machine) | `npx skills add wanderlima/agent-skills --skill prepare-git-commit` |
 
+### Change closeout (Lima Labs)
+
+Skills for the review half of [change closeout](https://github.com/wanderlima/agent-skills/blob/main/skills/closeout/change-closeout/SKILL.md): checks that local `verify` cannot judge. Each skill points at **your repo’s** `docs/` pages (for example `docs/getting-started/change-closeout.md`, `apps/api`).
+
+| Skill | Description | Install |
+|-------|-------------|---------|
+| [change-closeout](skills/closeout/change-closeout/) | Orchestrates closeout: verify, specialized checks, docs, native build notice, and status report | `npx skills add wanderlima/agent-skills --skill change-closeout` |
+| [data-impact-check](skills/closeout/data-impact-check/) | Maps consumers of stored data and migration impact | `npx skills add wanderlima/agent-skills --skill data-impact-check` |
+| [design-review](skills/closeout/design-review/) | Reviews UI, copy, layout, states, and interaction against the design guide | `npx skills add wanderlima/agent-skills --skill design-review` |
+| [api-security-review](skills/closeout/api-security-review/) | Reviews API changes against security controls and docs | `npx skills add wanderlima/agent-skills --skill api-security-review` |
+| [test-impact-maestro](skills/closeout/test-impact-maestro/) | Selects and runs scoped Maestro flows plus unit/API test impact | `npx skills add wanderlima/agent-skills --skill test-impact-maestro` |
+
+#### Closeout check mapping
+
+Use this table in `AGENTS.md` or `docs/getting-started/change-closeout.md` in your project. Report each row as **OK**, **Needs changes**, **Not verified**, or **Not applicable**.
+
+| Closeout check | Skill | When | Rule doc (in your repo) |
+| -------------- | ----- | ---- | ----------------------- |
+| Data | `data-impact-check` | Reads or writes stored data | `docs/getting-started/data-impact.md` |
+| Design | `design-review` | UI, copy, layout, states, interaction | `docs/design/design-review.md` |
+| Security | `api-security-review` | API, auth, or secrets surface changed | `docs/backend/api-security-review.md` |
+| Tests | `test-impact-maestro` | Mobile user-visible behavior changed | `docs/getting-started/test-impact.md` |
+| Docs + native | `change-closeout` | Behavior, scripts, or contracts changed; always state native build on mobile repos | `docs/getting-started/change-closeout.md` |
+| Commit (separate) | `prepare-git-commit` | User asks to stage or write a commit message | `docs/getting-started/pull-request-workflow.md` |
+
+Mechanical `verify` / `verify:fast` output belongs in the PR description, not as rows in the closeout table.
+
 ### Documentation & Export
 
 | Skill | Description | Install |
@@ -107,7 +135,7 @@ Skills are organized by category for easier discovery and maintenance.
 
 Skills are organized into categories, with each skill in its own folder containing a `SKILL.md` file. The [skills.sh](https://skills.sh/) CLI discovers skills up to 3 levels deep, supporting both `skills/<category>/<skill>/SKILL.md` and `skills/<category>/<subcategory>/<skill>/SKILL.md` layouts.
 
-See [docs/skill-anatomy.md](docs/skill-anatomy.md) for the full authoring guide — [`prepare-git-commit`](skills/git/prepare-git-commit/SKILL.md) and [`session-handoff`](skills/session/session-handoff/SKILL.md) are reference workflow-only skills; [`local-md-mermaid-pdf`](skills/docs/local-md-mermaid-pdf/SKILL.md) is the reference tool-dependent skill.
+See [docs/skill-anatomy.md](docs/skill-anatomy.md) for the full authoring guide — [`prepare-git-commit`](skills/git/prepare-git-commit/SKILL.md), [`change-closeout`](skills/closeout/change-closeout/SKILL.md), and [`session-handoff`](skills/session/session-handoff/SKILL.md) are reference workflow-only skills; [`local-md-mermaid-pdf`](skills/docs/local-md-mermaid-pdf/SKILL.md) is the reference tool-dependent skill.
 
 ```
 agent-skills/
@@ -122,6 +150,12 @@ agent-skills/
 │   ├── git/                  # Git & version control
 │   │   └── prepare-git-commit/
 │   │       └── SKILL.md
+│   ├── closeout/             # Lima Labs change closeout
+│   │   ├── change-closeout/
+│   │   ├── data-impact-check/
+│   │   ├── design-review/
+│   │   ├── api-security-review/
+│   │   └── test-impact-maestro/
 │   └── docs/                 # Documentation & export
 │       └── local-md-mermaid-pdf/
 │           └── SKILL.md

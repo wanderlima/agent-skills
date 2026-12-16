@@ -44,6 +44,7 @@ The [skills.sh](https://skills.sh/) CLI discovers skills up to 3 levels deep:
 
 - `session/` — Session management and continuity (handoffs, file tracking)
 - `git/` — Git and version control workflows (staging, commits)
+- `closeout/` — Lima Labs change closeout and review checklists (data, design, security, tests)
 - `docs/` — Documentation generation and export (Markdown, PDF)
 
 When adding a new category, use a clear, descriptive name in lowercase kebab-case.
