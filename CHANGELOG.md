@@ -9,8 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+## [1.1.0] - 2026-12-16
+
+### Added
+
 - **`analyze-before-implement`** (`skills/engineering/analyze-before-implement/`) — full and lite pre-implementation task analysis with YES/NO readiness gate and post-approval execution rules (ported from [wanderlima/ai-agents](https://github.com/wanderlima/ai-agents) `task-workflow`)
 - **`generate-test-scenarios`** (`skills/qa/generate-test-scenarios/`) — prioritized manual test plans (P0/P1/P2) with bundled `templates/test-plan-template.md` (ported from ai-agents `qa/test-scenarios`)
+
+### Changed
+
+- `README.md` — Engineering and QA skill tables, repository tree, and **Full** install bundle entries for the new skills
+- `docs/skill-anatomy.md` — documents `engineering/` and `qa/` categories
 
 ## [1.0.0] - 2026-12-16
 
@@ -110,7 +119,8 @@ This reorganization is fully compatible with [skills.sh](https://skills.sh/) CLI
 - Repository layout compatible with [skills.sh](https://skills.sh/) (`skills/<name>/SKILL.md`)
 - E2E validation script for `local-md-mermaid-pdf`
 
-[Unreleased]: https://github.com/wanderlima/agent-skills/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/wanderlima/agent-skills/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/wanderlima/agent-skills/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/wanderlima/agent-skills/compare/v0.4.00...v1.0.0
 [0.5.0]: https://github.com/wanderlima/agent-skills/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/wanderlima/agent-skills/compare/v0.3.0...v0.4.0
