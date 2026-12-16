@@ -129,7 +129,8 @@ This reorganization is fully compatible with [skills.sh](https://skills.sh/) CLI
 - Repository layout compatible with [skills.sh](https://skills.sh/) (`skills/<name>/SKILL.md`)
 - E2E validation script for `local-md-mermaid-pdf`
 
-[Unreleased]: https://github.com/wanderlima/agent-skills/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/wanderlima/agent-skills/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/wanderlima/agent-skills/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/wanderlima/agent-skills/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/wanderlima/agent-skills/compare/v0.4.00...v1.0.0
 [0.5.0]: https://github.com/wanderlima/agent-skills/compare/v0.4.0...v0.5.0
